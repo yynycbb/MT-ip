@@ -1,3 +1,5 @@
 name = "ip-geolocation"
-main = "worker.js"
+main = "src/worker.ts"
 compatibility_date = "2023-12-01"
+[build]
+command = ""

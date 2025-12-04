@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GeoTrack - IP 溯源系统</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="pro-badge">Pro</div>
+    <h1>GeoTrack Pro</h1>
+    
+    <div class="input-wrapper">
+      <div class="input-group">
+        <input type="text" id="ipInput" placeholder="输入IP地址  例如: 123.123.123.123">
+        <button id="queryBtn"><i class="fas fa-search"></i>&nbsp; 精准定位</button>
+      </div>
+    </div>
+    
+    <div class="loading" id="loading">
+      <div class="spinner">
+        <div></div>
+        <div></div>
+      </div>
+      <div class="loading-text">正在查询 IP 地理位置信息...</div>
+    </div>
+    
+    <div class="error" id="error">
+      <i class="fas fa-exclamation-circle"></i>
+      <span id="errorText">错误信息</span>
+    </div>
+    
+    <div class="success-animation" id="successAnimation" style="display:none;">
+      <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+        <circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none"/>
+        <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+      </svg>
+    </div>
+    
+    <div class="result" id="result">
+      <div class="result-header">
+        <h2>查询结果</h2>
+        <button class="copy-btn" id="copyResultBtn">
+          <i class="fas fa-copy"></i>
+          <span>复制结果</span>
+        </button>
+      </div>
+      
+      <div class="result-grid">
+        <div class="result-item">
+          <div class="result-label">
+            <i class="fas fa-network-wired"></i>
+            <span>IP 地址</span>
+          </div>
+          <div class="result-value highlight" id="resultIP">255.255.255.255</div>
+        </div>
+        
+        <div class="result-item">
+          <div class="result-label">
+            <i class="fas fa-globe-asia"></i>
+            <span>国家</span>
+          </div>
+          <div class="result-value" id="resultCountry">中国</div>
+        </div>
+        
+        <div class="result-item">
+          <div class="result-label">
+            <i class="fas fa-map"></i>
+            <span>省份</span>
+          </div>
+          <div class="result-value" id="resultProvince">北京市</div>
+        </div>
+        
+        <div class="result-item">
+          <div class="result-label">
+            <i class="fas fa-city"></i>
+            <span>城市</span>
+          </div>
+          <div class="result-value" id="resultCity">北京市</div>
+        </div>
+        
+        <div class="result-item">
+          <div class="result-label">
+            <i class="fas fa-building"></i>
+            <span>区县</span>
+          </div>
+          <div class="result-value" id="resultDistrict">海淀区</div>
+        </div>
+        
+        <div class="result-item">
+          <div class="result-label">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>经纬度</span>
+          </div>
+          <div class="result-value" id="resultCoords">39.9042, 116.4074</div>
+        </div>
+      </div>
+      
+      <div class="address-box">
+        <div class="address-title">
+          <i class="fas fa-map-marked-alt"></i>
+          <span>详细地址</span>
+        </div>
+        <div class="address-content" id="resultDetail">
+          中国 北京市 海淀区 中关村
+        </div>
+      </div>
+      
+      <div class="map-container" id="mapContainer">
+        <iframe id="mapFrame" width="100%" height="100%" frameborder="0" style="border:0" allowfullscreen></iframe>
+      </div>
+    </div>
+    
+    <div class="footer">
+      <p>© 2025 GeoTrack | <span class="tooltip" data-tooltip="使用美团开放API提供地理位置信息">IP 溯源系统</span></p>
+      <p>请勿将本服务用于侵犯他人隐私、网络攻击、商业爬取等非法用途</p>
+      <p>违规使用所导致的一切后果由使用者自行承担</p>
+    </div>
+  </div>
+  
+  <script type="module" src="/main.js"></script>
+</body>
+</html>

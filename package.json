@@ -1,0 +1,25 @@
+{
+  "name": "ip-geolocation",
+  "version": "1.0.0",
+  "description": "基于美团接口的IP定位系统，使用CFWorker部署",
+  "main": "src/worker.ts",
+  "type": "module",
+  "scripts": {
+    "build": "node build.js",
+    "dev": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy",
+    "dry-run": "npm run build && wrangler publish --dry-run"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20231218.0",
+    "typescript": "^5.3.3",
+    "wrangler": "^3.22.1"
+  },
+  "keywords": [
+    "cloudflare-workers",
+    "ip-geolocation",
+    "typescript"
+  ],
+  "author": "",
+  "license": "MIT"
+}
