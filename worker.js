@@ -891,6 +891,490 @@
       .copy-alert i {
         font-size: 1.2rem;
       }
+      
+      /* Additional styles for the interactive UX upgrades */
+      
+      /* Validation hints */
+      .validation-hint {
+        margin-top: 8px;
+        padding: 8px 12px;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: all 0.3s ease;
+      }
+      
+      .validation-hint.error {
+        background: rgba(239, 68, 68, 0.1);
+        color: var(--error-color);
+        border-left: 3px solid var(--error-color);
+        opacity: 1;
+        transform: translateY(0);
+      }
+      
+      .validation-hint.success {
+        background: rgba(16, 185, 129, 0.1);
+        color: var(--success-color);
+        border-left: 3px solid var(--success-color);
+        opacity: 1;
+        transform: translateY(0);
+      }
+      
+      /* History container */
+      .history-container {
+        margin: 20px 0;
+        padding: 15px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        backdrop-filter: blur(5px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        position: relative;
+      }
+      
+      .history-container::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+        border-radius: 2px;
+        opacity: 0.3;
+      }
+      
+      .history-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        font-weight: 500;
+      }
+      
+      .history-title i {
+        color: var(--primary-color);
+      }
+      
+      .history-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      
+      .history-chip {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 10px;
+        background: rgba(99, 102, 241, 0.1);
+        border: 1px solid rgba(99, 102, 241, 0.2);
+        border-radius: 20px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: var(--text-primary);
+        animation: slideInRight 0.3s ease-out;
+      }
+      
+      .history-chip:hover {
+        background: rgba(99, 102, 241, 0.2);
+        border-color: rgba(99, 102, 241, 0.4);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+      }
+      
+      .history-chip:active {
+        transform: scale(0.95);
+      }
+      
+      .chip-ip {
+        color: var(--primary-color);
+        font-family: 'Courier New', monospace;
+      }
+      
+      .chip-remove {
+        background: none;
+        border: none;
+        color: var(--text-secondary);
+        cursor: pointer;
+        padding: 2px;
+        border-radius: 50%;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 16px;
+        height: 16px;
+      }
+      
+      .chip-remove:hover {
+        background: rgba(239, 68, 68, 0.2);
+        color: var(--error-color);
+      }
+      
+      .chip-remove i {
+        font-size: 0.7rem;
+      }
+      
+      /* Share button */
+      .share-btn {
+        background: rgba(255, 255, 255, 0.1);
+        border: none;
+        color: var(--text-primary);
+        padding: 8px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition: all var(--transition-fast);
+        backdrop-filter: blur(5px);
+        margin-left: 8px;
+      }
+      
+      .share-btn:hover {
+        background: rgba(255, 255, 255, 0.2);
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        transform: translateY(-2px);
+      }
+      
+      .share-btn:active {
+        transform: scale(0.95);
+      }
+      
+      /* Skeleton loader */
+      .skeleton-loader {
+        margin-top: 30px;
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        backdrop-filter: blur(5px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: all 0.3s ease;
+      }
+      
+      .skeleton-header {
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      
+      .skeleton-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-bottom: 25px;
+      }
+      
+      .skeleton-item {
+        background: rgba(255, 255, 255, 0.08);
+        padding: 20px;
+        border-radius: 12px;
+        backdrop-filter: blur(5px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      
+      .skeleton-line {
+        height: 20px;
+        background: linear-gradient(90deg, 
+          rgba(255, 255, 255, 0.1) 25%, 
+          rgba(255, 255, 255, 0.2) 50%, 
+          rgba(255, 255, 255, 0.1) 75%
+        );
+        background-size: 200% 100%;
+        animation: skeleton-loading 1.5s infinite;
+        border-radius: 4px;
+      }
+      
+      .skeleton-address {
+        background: rgba(16, 185, 129, 0.1);
+        border-radius: 12px;
+        padding: 20px;
+        margin-top: 25px;
+        border-left: 4px solid rgba(16, 185, 129, 0.3);
+      }
+      
+      .skeleton-map {
+        height: 300px;
+        width: 100%;
+        border-radius: 12px;
+        background: linear-gradient(135deg, 
+          rgba(99, 102, 241, 0.1) 0%, 
+          rgba(139, 92, 246, 0.1) 50%, 
+          rgba(236, 72, 153, 0.1) 100%
+        );
+        margin-top: 25px;
+        position: relative;
+        overflow: hidden;
+      }
+      
+      .skeleton-map::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, 
+          transparent, 
+          rgba(255, 255, 255, 0.1), 
+          transparent
+        );
+        animation: skeleton-loading 2s infinite;
+      }
+      
+      @keyframes skeleton-loading {
+        0% { background-position: -200% 0; }
+        100% { background-position: 200% 0; }
+      }
+      
+      /* Toast notifications */
+      .toast {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        padding: 12px 20px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.95rem;
+        font-weight: 500;
+        z-index: 1000;
+        transform: translateX(100%);
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        min-width: 250px;
+      }
+      
+      .toast.show {
+        transform: translateX(0);
+      }
+      
+      .toast-success {
+        background: rgba(16, 185, 129, 0.9);
+        color: white;
+        box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3);
+      }
+      
+      .toast-error {
+        background: rgba(239, 68, 68, 0.9);
+        color: white;
+        box-shadow: 0 5px 15px rgba(239, 68, 68, 0.3);
+      }
+      
+      .toast-info {
+        background: rgba(99, 102, 241, 0.9);
+        color: white;
+        box-shadow: 0 5px 15px rgba(99, 102, 241, 0.3);
+      }
+      
+      .toast i {
+        font-size: 1.1rem;
+        flex-shrink: 0;
+      }
+      
+      /* Hidden utility class */
+      .hidden {
+        display: none !important;
+      }
+      
+      /* Enhanced loading states */
+      .loading .loading-text {
+        position: relative;
+      }
+      
+      .loading .loading-text::after {
+        content: '';
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        margin-left: 8px;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-top: 2px solid white;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+      
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      
+      /* Enhanced button states */
+      button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none !important;
+      }
+      
+      button:disabled:hover {
+        box-shadow: none !important;
+        transform: none !important;
+      }
+      
+      /* Focus states for accessibility */
+      input:focus,
+      button:focus {
+        outline: 2px solid var(--primary-color);
+        outline-offset: 2px;
+      }
+      
+      /* Enhanced input active state */
+      .input-active {
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+      }
+      
+      /* Enhanced hover effects */
+      .copy-btn:active {
+        transform: scale(0.95);
+      }
+      
+      /* Animation for new history items */
+      @keyframes slideInRight {
+        from {
+          opacity: 0;
+          transform: translateX(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      
+      /* Enhanced loading spinner for better UX */
+      .spinner {
+        position: relative;
+      }
+      
+      .spinner::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 80px;
+        height: 80px;
+        margin: -40px 0 0 -40px;
+        border: 2px solid rgba(99, 102, 241, 0.1);
+        border-radius: 50%;
+        animation: pulse-ring 2s infinite;
+      }
+      
+      @keyframes pulse-ring {
+        0% {
+          transform: scale(0.8);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(1.3);
+          opacity: 0;
+        }
+      }
+      
+      /* Better error state styling */
+      .error {
+        position: relative;
+        overflow: hidden;
+      }
+      
+      .error::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, 
+          transparent, 
+          rgba(239, 68, 68, 0.1), 
+          transparent
+        );
+        animation: error-shimmer 2s infinite;
+      }
+      
+      @keyframes error-shimmer {
+        0% { left: -100%; }
+        100% { left: 100%; }
+      }
+      
+      /* Enhanced success animation */
+      .success-animation {
+        position: relative;
+      }
+      
+      .checkmark {
+        filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.5));
+      }
+      
+      /* Improved map container styling */
+      .map-container {
+        position: relative;
+        overflow: hidden;
+      }
+      
+      .map-container::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(45deg, 
+          transparent 30%, 
+          rgba(99, 102, 241, 0.05) 50%, 
+          transparent 70%
+        );
+        pointer-events: none;
+        animation: map-shimmer 3s infinite;
+      }
+      
+      @keyframes map-shimmer {
+        0% {
+          transform: translateX(-100%) translateY(-100%);
+        }
+        100% {
+          transform: translateX(100%) translateY(100%);
+        }
+      }
+      
+      /* Smooth transitions for state changes */
+      .result,
+      .error,
+      .loading,
+      .success-animation {
+        transition: opacity 0.3s ease, transform 0.3s ease;
+      }
+      
+      /* Responsive adjustments for history */
+      @media (max-width: 768px) {
+        .history-chips {
+          gap: 6px;
+        }
+        
+        .history-chip {
+          font-size: 0.8rem;
+          padding: 5px 8px;
+        }
+        
+        .toast {
+          bottom: 10px;
+          right: 10px;
+          left: 10px;
+          min-width: auto;
+        }
+        
+        .skeleton-grid {
+          grid-template-columns: 1fr;
+        }
+      }
     </style>
   </head>
   <body>
@@ -1007,133 +1491,214 @@
     </div>
     
     <script>
-      document.addEventListener('DOMContentLoaded', () => {
-        // 添加背景粒子效果
-        createParticles();
-        
-        const ipInput = document.getElementById('ipInput');
-        const queryBtn = document.getElementById('queryBtn');
-        const loading = document.getElementById('loading');
-        const error = document.getElementById('error');
-        const errorText = document.getElementById('errorText');
-        const result = document.getElementById('result');
-        const successAnimation = document.getElementById('successAnimation');
-        const copyResultBtn = document.getElementById('copyResultBtn');
-        
-        // 添加IP验证正则表达式
-        const ipRegex = /^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/;
-        
-        // 检查 IP 是否为内网地址或保留地址
-        function isReservedIP(ip) {
-          // 将 IP 地址分割为四个部分
-          const octets = ip.split('.').map(Number);
+      // Main Application Class with State Machine
+      class GeoTrackApp {
+        constructor() {
+          this.currentState = 'idle';
+          this.currentData = null;
+          this.queryHistory = [];
+          this.elements = {};
+          this.IP_REGEX = /^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/;
+          this.HISTORY_KEY = 'geotrack_history';
+          this.MAX_HISTORY_ITEMS = 10;
           
-          // 内网地址检查
-          // 10.0.0.0/8
-          if (octets[0] === 10) return true;
-          
-          // 172.16.0.0/12
-          if (octets[0] === 172 && (octets[1] >= 16 && octets[1] <= 31)) return true;
-          
-          // 192.168.0.0/16
-          if (octets[0] === 192 && octets[1] === 168) return true;
-          
-          // 169.254.0.0/16 (APIPA)
-          if (octets[0] === 169 && octets[1] === 254) return true;
-          
-          // 其他保留地址
-          // 127.0.0.0/8 (环回地址)
-          if (octets[0] === 127) return true;
-          
-          // 0.0.0.0/8
-          if (octets[0] === 0) return true;
-          
-          // 100.64.0.0/10 (运营商NAT)
-          if (octets[0] === 100 && (octets[1] >= 64 && octets[1] <= 127)) return true;
-          
-          // 192.0.0.0/24
-          if (octets[0] === 192 && octets[1] === 0 && octets[2] === 0) return true;
-          
-          // 192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24 (文档和示例)
-          if (
-            (octets[0] === 192 && octets[1] === 0 && octets[2] === 2) ||
-            (octets[0] === 198 && octets[1] === 51 && octets[2] === 100) ||
-            (octets[0] === 203 && octets[1] === 0 && octets[2] === 113)
-          ) return true;
-          
-          // 224.0.0.0/4 (多播地址)
-          if (octets[0] >= 224 && octets[0] <= 239) return true;
-          
-          // 240.0.0.0/4 (保留用于将来使用和研究)
-          if (octets[0] >= 240) return true;
-          
-          // 255.255.255.255 (广播地址)
-          if (octets[0] === 255 && octets[1] === 255 && octets[2] === 255 && octets[3] === 255) return true;
-          
-          return false;
+          this.initializeElements();
+          this.loadHistory();
+          this.bindEvents();
+          this.checkUrlParams();
+          this.autoFetchClientIP();
+          this.renderHistory();
         }
         
-        // 自动获取用户当前IP
-        setTimeout(async () => {
-          try {
-            showLoading('正在获取您的IP地址...');
-            
-            const response = await fetch('/api/clientip');
-            const data = await response.json();
-            
-            if (data.ip && data.ip !== '未知IP') {
-              ipInput.value = data.ip;
-              // 自动查询当前IP
-              queryIP(data.ip);
-            } else {
-              hideLoading();
+        initializeElements() {
+          const elementIds = [
+            'ipInput', 'queryBtn', 'loading', 'error', 'errorText', 'result',
+            'successAnimation', 'copyResultBtn', 'resultIP', 'resultCountry',
+            'resultProvince', 'resultCity', 'resultDistrict', 'resultCoords',
+            'resultDetail', 'mapFrame', 'historyContainer', 'shareBtn'
+          ];
+          
+          elementIds.forEach(id => {
+            const element = document.getElementById(id);
+            if (element) {
+              this.elements[id] = element;
             }
-          } catch (err) {
-            console.error('获取客户端IP失败:', err);
-            hideLoading();
-          }
-        }, 500);
-        
-        // 输入框添加回车事件处理
-        ipInput.addEventListener('keypress', (e) => {
-          if (e.key === 'Enter') {
-            handleQuery();
-          }
-        });
-        
-        // 查询按钮点击事件
-        queryBtn.addEventListener('click', handleQuery);
-        
-        // 复制结果按钮点击事件
-        copyResultBtn.addEventListener('click', copyResults);
-        
-        function handleQuery() {
-          const ip = ipInput.value.trim();
-          if (!ip) {
-            showError('请输入有效的IP地址');
-            return;
-          }
-          
-          // 前端验证IP格式
-          if (!ipRegex.test(ip)) {
-            showError('无效的IP地址格式，请输入如 123.123.123.123 的IP地址');
-            return;
-          }
-          
-          // 前端检查内网IP和保留地址
-          if (isReservedIP(ip)) {
-            showError('不支持查询内网IP或保留地址');
-            return;
-          }
-          
-          queryIP(ip);
+          });
         }
         
-        async function queryIP(ip) {
-          // 显示加载状态
-          showLoading('正在查询 IP 地理位置信息...');
-          hideError();
-          hideResult();
+        bindEvents() {
+          // Input events
+          this.elements.ipInput?.addEventListener('input', this.handleInput.bind(this));
+          this.elements.ipInput?.addEventListener('paste', this.handlePaste.bind(this));
+          this.elements.ipInput?.addEventListener('keypress', this.handleKeyPress.bind(this));
+          
+          // Button events
+          this.elements.queryBtn?.addEventListener('click', this.handleQuery.bind(this));
+          this.elements.copyResultBtn?.addEventListener('click', this.copyResults.bind(this));
+          
+          // Share button (will be created dynamically)
+          this.createShareButton();
+        }
+        
+        createShareButton() {
+          const shareBtn = document.createElement('button');
+          shareBtn.className = 'share-btn';
+          shareBtn.innerHTML = '<i class="fas fa-share-alt"></i> 分享';
+          shareBtn.addEventListener('click', this.shareResults.bind(this));
+          
+          const resultHeader = document.querySelector('.result-header');
+          if (resultHeader) {
+            resultHeader.appendChild(shareBtn);
+            this.elements.shareBtn = shareBtn;
+          }
+        }
+        
+        // State Machine Management
+        setState(newState) {
+          this.currentState = newState;
+          this.updateUI();
+        }
+        
+        updateUI() {
+          // Hide all states first
+          this.hideAllStates();
+          
+          switch (this.currentState) {
+            case 'idle':
+              this.showIdleState();
+              break;
+            case 'loading':
+              this.showLoadingState();
+              break;
+            case 'success':
+              this.showSuccessState();
+              break;
+            case 'error':
+              this.showErrorState();
+              break;
+          }
+        }
+        
+        hideAllStates() {
+          this.elements.loading?.classList.add('hidden');
+          this.elements.error?.classList.add('hidden');
+          this.elements.result?.classList.add('hidden');
+          this.elements.successAnimation?.classList.add('hidden');
+        }
+        
+        showIdleState() {
+          this.enableInputs();
+          this.elements.queryBtn.innerHTML = '<i class="fas fa-search"></i>&nbsp; 精准定位';
+        }
+        
+        showLoadingState() {
+          this.elements.loading?.classList.remove('hidden');
+          this.disableInputs();
+          this.elements.queryBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>&nbsp; 查询中...';
+          this.showSkeletonLoader();
+        }
+        
+        showSuccessState() {
+          this.elements.result?.classList.remove('hidden');
+          this.enableInputs();
+          this.elements.queryBtn.innerHTML = '<i class="fas fa-search"></i>&nbsp; 精准定位';
+          this.hideSkeletonLoader();
+        }
+        
+        showErrorState() {
+          this.elements.error?.classList.remove('hidden');
+          this.enableInputs();
+          this.elements.queryBtn.innerHTML = '<i class="fas fa-search"></i>&nbsp; 精准定位';
+          this.hideSkeletonLoader();
+          
+          // Add shake animation to input
+          this.elements.ipInput?.classList.add('shake');
+          setTimeout(() => {
+            this.elements.ipInput?.classList.remove('shake');
+          }, 500);
+        }
+        
+        // Input Validation and Hints
+        handleInput(e) {
+          const input = e.target;
+          const value = input.value.trim();
+          const validationHint = this.getOrCreateValidationHint();
+          
+          if (value === '') {
+            validationHint.textContent = '';
+            validationHint.className = 'validation-hint';
+            return;
+          }
+          
+          if (!this.IP_REGEX.test(value)) {
+            validationHint.textContent = '请输入有效的IP地址格式 (如: 123.123.123.123)';
+            validationHint.className = 'validation-hint error';
+          } else if (this.isReservedIP(value)) {
+            validationHint.textContent = '不支持查询内网IP或保留地址';
+            validationHint.className = 'validation-hint error';
+          } else {
+            validationHint.textContent = '✓ IP地址格式正确';
+            validationHint.className = 'validation-hint success';
+          }
+        }
+        
+        getOrCreateValidationHint() {
+          let hint = document.querySelector('.validation-hint');
+          if (!hint) {
+            hint = document.createElement('div');
+            hint.className = 'validation-hint';
+            const inputWrapper = document.querySelector('.input-wrapper');
+            if (inputWrapper) {
+              inputWrapper.appendChild(hint);
+            }
+          }
+          return hint;
+        }
+        
+        handlePaste(e) {
+          e.preventDefault();
+          const pastedText = e.clipboardData?.getData('text') || '';
+          const ipMatch = pastedText.match(this.IP_REGEX);
+          
+          if (ipMatch) {
+            this.elements.ipInput.value = ipMatch[0];
+            this.showToast('已粘贴IP地址，正在自动查询...', 'info');
+            setTimeout(() => this.handleQuery(), 500);
+          } else {
+            this.elements.ipInput.value = pastedText;
+          }
+        }
+        
+        handleKeyPress(e) {
+          if (e.key === 'Enter') {
+            this.handleQuery();
+          }
+        }
+        
+        // Query Handling
+        async handleQuery() {
+          const ip = this.elements.ipInput.value.trim();
+          
+          if (!ip) {
+            this.showToast('请输入IP地址', 'error');
+            return;
+          }
+          
+          if (!this.IP_REGEX.test(ip)) {
+            this.showToast('无效的IP地址格式', 'error');
+            return;
+          }
+          
+          if (this.isReservedIP(ip)) {
+            this.showToast('不支持查询内网IP或保留地址', 'error');
+            return;
+          }
+          
+          await this.queryIP(ip);
+        }
+        
+        async queryIP(ip) {
+          this.setState('loading');
           
           try {
             const response = await fetch('/api/query', {
@@ -1147,111 +1712,361 @@
             const data = await response.json();
             
             if (data.error) {
-              showError(data.error);
+              this.showError(data.error);
               return;
             }
             
-            // 显示成功动画
-            showSuccessAnimation().then(() => {
-              // 填充结果
-              document.getElementById('resultIP').textContent = data.ip;
-              document.getElementById('resultCountry').textContent = data.location.country || '未知';
-              document.getElementById('resultProvince').textContent = data.location.province || '未知';
-              document.getElementById('resultCity').textContent = data.location.city || '未知';
-              document.getElementById('resultDistrict').textContent = data.location.district || '未知';
-              document.getElementById('resultCoords').textContent = \`\${data.location.lat}, \${data.location.lng}\`;
-              
-              // 组合详细地址
-              let detailAddress = \`\${data.location.country || ''} \${data.location.province || ''} \${data.location.city || ''} \${data.location.district || ''}\`.trim();
-              if (data.location.detail) {
-                detailAddress += \` \${data.location.detail}\`;
-              }
-              document.getElementById('resultDetail').textContent = detailAddress || '无详细地址信息';
-              
-              // 更新地图
-              updateMap(data.location.lat, data.location.lng);
-              
-              // 显示结果
-              showResult();
-            });
+            this.currentData = data;
+            this.addToHistory(ip, data);
+            
+            // Show success animation first
+            await this.showSuccessAnimation();
+            
+            this.renderResults(data);
+            this.setState('success');
             
           } catch (err) {
-            showError('查询失败，请稍后重试');
+            this.showError('查询失败，请稍后重试');
             console.error('查询失败:', err);
           }
         }
         
-        function showLoading(message = '正在查询 IP 地理位置信息...') {
-          document.querySelector('.loading-text').textContent = message;
-          loading.style.display = 'block';
-          // 禁用按钮和输入框
-          queryBtn.disabled = true;
-          ipInput.disabled = true;
-          // 添加加载状态样式
-          queryBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>&nbsp; 查询中...';
+        showError(message) {
+          this.elements.errorText.textContent = message;
+          this.setState('error');
         }
         
-        function hideLoading() {
-          loading.style.display = 'none';
-          // 启用按钮和输入框
-          queryBtn.disabled = false;
-          ipInput.disabled = false;
-          // 恢复按钮文本
-          queryBtn.innerHTML = '<i class="fas fa-search"></i>&nbsp; 精准定位';
-        }
-        
-        function showError(message) {
-          errorText.textContent = message;
-          error.style.display = 'block';
-          hideLoading();
+        // Skeleton Loader
+        showSkeletonLoader() {
+          const skeletonHtml = \`
+            <div class="skeleton-loader">
+              <div class="skeleton-header">
+                <div class="skeleton-line"></div>
+              </div>
+              <div class="skeleton-grid">
+                \${Array(6).fill(0).map(() => '<div class="skeleton-item"><div class="skeleton-line"></div></div>').join('')}
+              </div>
+              <div class="skeleton-address">
+                <div class="skeleton-line"></div>
+              </div>
+              <div class="skeleton-map"></div>
+            </div>
+          \`;
           
-          // 添加抖动效果
-          ipInput.classList.add('shake');
-          setTimeout(() => ipInput.classList.remove('shake'), 500);
-        }
-        
-        function hideError() {
-          error.style.display = 'none';
-        }
-        
-        function showResult() {
-          result.style.display = 'block';
+          const existingSkeleton = document.querySelector('.skeleton-loader');
+          if (existingSkeleton) {
+            existingSkeleton.remove();
+          }
           
-          // 为每个结果项添加渐入动画
+          const resultContainer = this.elements.result;
+          if (resultContainer) {
+            resultContainer.insertAdjacentHTML('afterend', skeletonHtml);
+          }
+        }
+        
+        hideSkeletonLoader() {
+          const skeleton = document.querySelector('.skeleton-loader');
+          if (skeleton) {
+            skeleton.remove();
+          }
+        }
+        
+        // Result Rendering
+        renderResults(data) {
+          this.elements.resultIP.textContent = data.ip;
+          this.elements.resultCountry.textContent = data.location.country || '未知';
+          this.elements.resultProvince.textContent = data.location.province || '未知';
+          this.elements.resultCity.textContent = data.location.city || '未知';
+          this.elements.resultDistrict.textContent = data.location.district || '未知';
+          this.elements.resultCoords.textContent = \`\${data.location.lat}, \${data.location.lng}\`;
+          
+          const detailAddress = \`\${data.location.country || ''} \${data.location.province || ''} \${data.location.city || ''} \${data.location.district || ''}\`.trim();
+          const fullDetail = data.location.detail ? \`\${detailAddress} \${data.location.detail}\`.trim() : detailAddress;
+          this.elements.resultDetail.textContent = fullDetail || '无详细地址信息';
+          
+          this.updateMap(data.location.lat, data.location.lng);
+          
+          // Add staggered animation to result items
           const items = document.querySelectorAll('.result-item');
           items.forEach((item, index) => {
             item.style.animation = \`fadeIn 0.5s ease \${index * 0.1}s both\`;
           });
         }
         
-        function hideResult() {
-          result.style.display = 'none';
+        // History Management
+        loadHistory() {
+          const stored = localStorage.getItem(this.HISTORY_KEY);
+          if (stored) {
+            try {
+              this.queryHistory = JSON.parse(stored);
+            } catch (e) {
+              this.queryHistory = [];
+            }
+          }
         }
         
-        function showSuccessAnimation() {
-          return new Promise(resolve => {
-            successAnimation.style.display = 'flex';
-            hideLoading();
+        saveHistory() {
+          localStorage.setItem(this.HISTORY_KEY, JSON.stringify(this.queryHistory));
+        }
+        
+        addToHistory(ip, data) {
+          const existingIndex = this.queryHistory.findIndex(item => item.ip === ip);
+          
+          if (existingIndex > -1) {
+            this.queryHistory.splice(existingIndex, 1);
+          }
+          
+          this.queryHistory.unshift({
+            ip,
+            timestamp: Date.now(),
+            data
+          });
+          
+          if (this.queryHistory.length > this.MAX_HISTORY_ITEMS) {
+            this.queryHistory = this.queryHistory.slice(0, this.MAX_HISTORY_ITEMS);
+          }
+          
+          this.saveHistory();
+          this.renderHistory();
+        }
+        
+        renderHistory() {
+          let historyContainer = document.getElementById('historyContainer');
+          
+          if (!historyContainer) {
+            historyContainer = document.createElement('div');
+            historyContainer.id = 'historyContainer';
+            historyContainer.className = 'history-container';
             
-            // 1.5秒后隐藏成功动画并显示结果
+            const inputWrapper = document.querySelector('.input-wrapper');
+            if (inputWrapper) {
+              inputWrapper.insertAdjacentElement('afterend', historyContainer);
+            }
+          }
+          
+          if (this.queryHistory.length === 0) {
+            historyContainer.innerHTML = '';
+            return;
+          }
+          
+          const historyHtml = \`
+            <div class="history-title">
+              <i class="fas fa-history"></i>
+              <span>最近查询</span>
+            </div>
+            <div class="history-chips">
+              \${this.queryHistory.map(item => \`
+                <div class="history-chip" data-ip="\${item.ip}">
+                  <span class="chip-ip">\${item.ip}</span>
+                  <button class="chip-remove" data-ip="\${item.ip}">
+                    <i class="fas fa-times"></i>
+                  </button>
+                </div>
+              \`).join('')}
+            </div>
+          \`;
+          
+          historyContainer.innerHTML = historyHtml;
+          
+          // Bind chip events
+          historyContainer.querySelectorAll('.history-chip').forEach(chip => {
+            chip.addEventListener('click', (e) => {
+              if (!e.target.closest('.chip-remove')) {
+                const ip = chip.getAttribute('data-ip');
+                this.elements.ipInput.value = ip;
+                this.handleQuery();
+              }
+            });
+          });
+          
+          historyContainer.querySelectorAll('.chip-remove').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              const ip = btn.getAttribute('data-ip');
+              this.removeFromHistory(ip);
+            });
+          });
+        }
+        
+        removeFromHistory(ip) {
+          this.queryHistory = this.queryHistory.filter(item => item.ip !== ip);
+          this.saveHistory();
+          this.renderHistory();
+          this.showToast('已从历史记录中移除', 'info');
+        }
+        
+        // URL Parameter Handling
+        checkUrlParams() {
+          const urlParams = new URLSearchParams(window.location.search);
+          const ip = urlParams.get('ip');
+          
+          if (ip && this.IP_REGEX.test(ip)) {
+            this.elements.ipInput.value = ip;
+            this.handleQuery();
+          }
+        }
+        
+        // Auto-fetch Client IP
+        async autoFetchClientIP() {
+          try {
+            const response = await fetch('/api/clientip');
+            const data = await response.json();
+            
+            if (data.ip && data.ip !== '未知IP') {
+              this.elements.ipInput.value = data.ip;
+            }
+          } catch (err) {
+            console.error('获取客户端IP失败:', err);
+          }
+        }
+        
+        // Copy and Share Functionality
+        copyResults() {
+          if (!this.currentData) return;
+          
+          const copyText = \`
+IP地址: \${this.currentData.ip}
+国家: \${this.currentData.location.country || '未知'}
+省份: \${this.currentData.location.province || '未知'}
+城市: \${this.currentData.location.city || '未知'}
+区县: \${this.currentData.location.district || '未知'}
+经纬度: \${this.currentData.location.lat}, \${this.currentData.location.lng}
+详细地址: \${this.elements.resultDetail?.textContent || '未知'}
+          \`.trim();
+          
+          navigator.clipboard.writeText(copyText).then(() => {
+            this.showToast('复制成功！', 'success');
+            
+            const btn = this.elements.copyResultBtn;
+            const originalHtml = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check"></i><span>已复制</span>';
+            
             setTimeout(() => {
-              successAnimation.style.display = 'none';
+              btn.innerHTML = originalHtml;
+            }, 2000);
+          }).catch(err => {
+            console.error('复制失败:', err);
+            this.showToast('复制失败', 'error');
+          });
+        }
+        
+        shareResults() {
+          if (!this.currentData) return;
+          
+          const shareUrl = \`\${window.location.origin}?ip=\${this.currentData.ip}\`;
+          
+          if (navigator.share) {
+            navigator.share({
+              title: 'GeoTrack IP查询结果',
+              text: \`IP \${this.currentData.ip} 的地理位置信息\`,
+              url: shareUrl
+            }).catch(err => {
+              console.log('分享取消或失败:', err);
+            });
+          } else {
+            navigator.clipboard.writeText(shareUrl).then(() => {
+              this.showToast('分享链接已复制到剪贴板！', 'success');
+            }).catch(err => {
+              console.error('复制分享链接失败:', err);
+              this.showToast('复制分享链接失败', 'error');
+            });
+          }
+        }
+        
+        // Toast Notifications
+        showToast(message, type = 'info') {
+          const toast = document.createElement('div');
+          toast.className = \`toast toast-\${type}\`;
+          
+          const icon = type === 'success' ? 'fa-check-circle' : 
+                       type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle';
+          
+          toast.innerHTML = \`
+            <i class="fas \${icon}"></i>
+            <span>\${message}</span>
+          \`;
+          
+          document.body.appendChild(toast);
+          
+          // Trigger animation
+          requestAnimationFrame(() => {
+            toast.classList.add('show');
+          });
+          
+          setTimeout(() => {
+            toast.classList.remove('show');
+            setTimeout(() => {
+              if (toast.parentElement) {
+                document.body.removeChild(toast);
+              }
+            }, 300);
+          }, 3000);
+        }
+        
+        // Utility Methods
+        enableInputs() {
+          this.elements.ipInput.disabled = false;
+          this.elements.queryBtn.disabled = false;
+        }
+        
+        disableInputs() {
+          this.elements.ipInput.disabled = true;
+          this.elements.queryBtn.disabled = true;
+        }
+        
+        isReservedIP(ip) {
+          const octets = ip.split('.').map(Number);
+          
+          if (octets[0] === 10) return true;
+          if (octets[0] === 172 && (octets[1] >= 16 && octets[1] <= 31)) return true;
+          if (octets[0] === 192 && octets[1] === 168) return true;
+          if (octets[0] === 169 && octets[1] === 254) return true;
+          if (octets[0] === 127) return true;
+          if (octets[0] === 0) return true;
+          if (octets[0] === 100 && (octets[1] >= 64 && octets[1] <= 127)) return true;
+          if (octets[0] === 192 && octets[1] === 0 && octets[2] === 0) return true;
+          if ((octets[0] === 192 && octets[1] === 0 && octets[2] === 2) ||
+              (octets[0] === 198 && octets[1] === 51 && octets[2] === 100) ||
+              (octets[0] === 203 && octets[1] === 0 && octets[2] === 113)) return true;
+          if (octets[0] >= 224 && octets[0] <= 239) return true;
+          if (octets[0] >= 240) return true;
+          if (octets[0] === 255 && octets[1] === 255 && octets[2] === 255 && octets[3] === 255) return true;
+          
+          return false;
+        }
+        
+        async showSuccessAnimation() {
+          return new Promise(resolve => {
+            this.elements.successAnimation.classList.remove('hidden');
+            
+            setTimeout(() => {
+              this.elements.successAnimation.classList.add('hidden');
               resolve();
             }, 1500);
           });
         }
         
-        // WGS-84 转 GCJ-02（用于百度地图，处理坐标偏移）
-        function wgs84ToGcj02(lng, lat) {
+        // Map coordinate conversion (WGS-84 to GCJ-02)
+        updateMap(lat, lng) {
+          const mapFrame = this.elements.mapFrame;
+          if (!mapFrame) return;
+          
+          const { lat: gcjLat, lng: gcjLng } = this.wgs84ToGcj02(parseFloat(lng), parseFloat(lat));
+          
+          const ak = 'nSxiPohfziUaCuONe4ViUP2N';
+          mapFrame.src = \`https://api.map.baidu.com/marker?location=\${gcjLat},\${gcjLng}&title=IP位置&content=IP位置&output=html&coord_type=gcj02&zoom=13&ak=\${ak}\`;
+        }
+        
+        wgs84ToGcj02(lng, lat) {
           const a = 6378245.0;
           const ee = 0.00669342162296594323;
           
-          if (outOfChina(lng, lat)) {
-            return { lng: lng, lat: lat };
+          if (this.outOfChina(lng, lat)) {
+            return { lng, lat };
           }
           
-          let dLat = transformLat(lng - 105.0, lat - 35.0);
-          let dLng = transformLng(lng - 105.0, lat - 35.0);
+          let dLat = this.transformLat(lng - 105.0, lat - 35.0);
+          let dLng = this.transformLng(lng - 105.0, lat - 35.0);
           
           const radLat = lat / 180.0 * Math.PI;
           let magic = Math.sin(radLat);
@@ -1267,17 +2082,13 @@
           };
         }
         
-        function outOfChina(lng, lat) {
-          if (lng < 72.004 || lng > 137.8347) {
-            return true;
-          }
-          if (lat < 0.8293 || lat > 55.8271) {
-            return true;
-          }
+        outOfChina(lng, lat) {
+          if (lng < 72.004 || lng > 137.8347) return true;
+          if (lat < 0.8293 || lat > 55.8271) return true;
           return false;
         }
         
-        function transformLat(x, y) {
+        transformLat(x, y) {
           let ret = -100.0 + 2.0 * x + 3.0 * y + 0.2 * y * y + 0.1 * x * y + 0.2 * Math.sqrt(Math.abs(x));
           ret += (20.0 * Math.sin(6.0 * x * Math.PI) + 20.0 * Math.sin(2.0 * x * Math.PI)) * 2.0 / 3.0;
           ret += (20.0 * Math.sin(y * Math.PI) + 40.0 * Math.sin(y / 3.0 * Math.PI)) * 2.0 / 3.0;
@@ -1285,121 +2096,46 @@
           return ret;
         }
         
-        function transformLng(x, y) {
+        transformLng(x, y) {
           let ret = 300.0 + x + 2.0 * y + 0.1 * x * x + 0.1 * x * y + 0.1 * Math.sqrt(Math.abs(x));
           ret += (20.0 * Math.sin(6.0 * x * Math.PI) + 20.0 * Math.sin(2.0 * x * Math.PI)) * 2.0 / 3.0;
           ret += (20.0 * Math.sin(x * Math.PI) + 40.0 * Math.sin(x / 3.0 * Math.PI)) * 2.0 / 3.0;
           ret += (150.0 * Math.sin(x / 12.0 * Math.PI) + 300.0 * Math.sin(x / 30.0 * Math.PI)) * 2.0 / 3.0;
           return ret;
         }
+      }
+      
+      // Initialize app when DOM is ready
+      document.addEventListener('DOMContentLoaded', () => {
+        new GeoTrackApp();
         
-        function updateMap(lat, lng) {
-          const mapFrame = document.getElementById('mapFrame');
-          
-          // 转换坐标系（WGS-84 转 GCJ-02）
-          const { lat: gcjLat, lng: gcjLng } = wgs84ToGcj02(parseFloat(lng), parseFloat(lat));
-          
-          // 使用百度地图API
-          const ak = 'nSxiPohfziUaCuONe4ViUP2N'; // 百度地图API密钥，请替换为您自己的密钥
-          mapFrame.src = \`https://api.map.baidu.com/marker?location=\${gcjLat},\${gcjLng}&title=IP位置&content=IP位置&output=html&coord_type=gcj02&zoom=13&ak=\${ak}\`;
-        }
-        
-        function copyResults() {
-          // 构建要复制的文本
-          const ip = document.getElementById('resultIP').textContent;
-          const country = document.getElementById('resultCountry').textContent;
-          const province = document.getElementById('resultProvince').textContent;
-          const city = document.getElementById('resultCity').textContent;
-          const district = document.getElementById('resultDistrict').textContent;
-          const coords = document.getElementById('resultCoords').textContent;
-          const detail = document.getElementById('resultDetail').textContent;
-          
-          const copyText = \`
-          IP地址: \${ip}
-  国家: \${country}
-  省份: \${province}
-  城市: \${city}
-  区县: \${district}
-  经纬度: \${coords}
-  详细地址: \${detail}
-         \`.trim();
-          
-          // 复制到剪贴板
-          navigator.clipboard.writeText(copyText).then(() => {
-            // 显示复制成功提示
-            const alert = document.createElement('div');
-            alert.className = 'copy-alert';
-            alert.innerHTML = '<i class="fas fa-check-circle"></i><span>复制成功</span>';
-            document.body.appendChild(alert);
-            
-            // 2秒后自动移除提示
-            setTimeout(() => {
-              if (alert && alert.parentElement) {
-                document.body.removeChild(alert);
-              }
-            }, 2000);
-            
-            // 更新按钮文本
-            copyResultBtn.innerHTML = '<i class="fas fa-check"></i><span>已复制</span>';
-            
-            // 1.5秒后恢复按钮文本
-            setTimeout(() => {
-              copyResultBtn.innerHTML = '<i class="fas fa-copy"></i><span>复制结果</span>';
-            }, 1500);
-          }).catch(err => {
-            console.error('复制失败:', err);
-          });
-        }
-        
-        // 创建背景粒子效果
-        function createParticles() {
-          const count = 10;
-          const container = document.body;
-          
-          for (let i = 0; i < count; i++) {
-            const size = Math.random() * 150 + 50;
-            const particle = document.createElement('div');
-            particle.className = 'particle';
-            
-            // 随机位置
-            const x = Math.random() * 100;
-            const y = Math.random() * 100;
-            
-            // 随机大小
-            particle.style.width = \`\${size}px\`;
-            particle.style.height = \`\${size}px\`;
-            
-            // 位置和z-index
-            particle.style.left = \`\${x}%\`;
-            particle.style.top = \`\${y}%\`;
-            
-            // 随机动画延迟
-            particle.style.animationDelay = \`\${Math.random() * 5}s\`;
-            
-            // 透明度
-            particle.style.opacity = (Math.random() * 0.3).toFixed(2);
-            
-            container.appendChild(particle);
-          }
-        }
-        
-        // 添加输入动画
-        ipInput.addEventListener('focus', () => {
-          ipInput.classList.add('input-active');
-        });
-        
-        ipInput.addEventListener('blur', () => {
-          ipInput.classList.remove('input-active');
-        });
-        
-        // 添加自动检测暗黑模式
-        const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
-        if (prefersDarkScheme.matches) {
-          document.documentElement.setAttribute('data-theme', 'dark');
-        } else {
-          document.documentElement.setAttribute('data-theme', 'light');
-        }
+        // Create background particles
+        createParticles();
       });
+      
+      // Background particle effect
+      function createParticles() {
+        const count = 10;
+        const container = document.body;
+        
+        for (let i = 0; i < count; i++) {
+          const size = Math.random() * 150 + 50;
+          const particle = document.createElement('div');
+          particle.className = 'particle';
+          
+          const x = Math.random() * 100;
+          const y = Math.random() * 100;
+          
+          particle.style.width = \`\${size}px\`;
+          particle.style.height = \`\${size}px\`;
+          particle.style.left = \`\${x}%\`;
+          particle.style.top = \`\${y}%\`;
+          particle.style.animationDelay = \`\${Math.random() * 5}s\`;
+          particle.style.opacity = (Math.random() * 0.3).toFixed(2);
+          
+          container.appendChild(particle);
+        }
+      }
     </script>
   </body>
   </html>
