@@ -206,45 +206,140 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
     <style>
       :root {
+        /* Color tokens with dark mode support */
         --primary-color: #6366f1;
+        --primary-hover: #5558e3;
         --secondary-color: #8b5cf6;
         --accent-color: #ec4899;
         --success-color: #10b981;
         --error-color: #ef4444;
-        --bg-gradient: linear-gradient(135deg, rgba(99, 102, 241, 0.8) 0%, rgba(139, 92, 246, 0.8) 50%, rgba(236, 72, 153, 0.8) 100%);
-        --card-bg: rgba(255, 255, 255, 0.1);
+        --warning-color: #f59e0b;
+        
+        /* Background tokens */
+        --bg-primary: #0f172a;
+        --bg-secondary: #1e293b;
+        --bg-tertiary: #334155;
+        --bg-card: rgba(255, 255, 255, 0.08);
+        --bg-glass: rgba(255, 255, 255, 0.05);
+        
+        /* Text tokens with contrast ≥4.5:1 */
         --text-primary: #f8fafc;
-        --text-secondary: rgba(248, 250, 252, 0.7);
-        --border-radius: 16px;
-        --transition-fast: 0.3s;
-        --transition-slow: 0.6s;
-        --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-        --box-shadow-hover: 0 15px 35px rgba(0, 0, 0, 0.25);
-        --backdrop-blur: blur(20px);
-        --glow-effect: 0 0 20px rgba(99, 102, 241, 0.5);
+        --text-secondary: rgba(248, 250, 252, 0.8);
+        --text-muted: rgba(248, 250, 252, 0.6);
+        --text-inverse: #0f172a;
+        
+        /* Border tokens */
+        --border-primary: rgba(255, 255, 255, 0.1);
+        --border-secondary: rgba(255, 255, 255, 0.05);
+        --border-focus: var(--primary-color);
+        
+        /* Shadow tokens */
+        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+        --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.15);
+        --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.2);
+        --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.25);
+        --shadow-glow: 0 0 24px rgba(99, 102, 241, 0.3);
+        
+        /* Gradient tokens */
+        --gradient-primary: linear-gradient(135deg, rgba(99, 102, 241, 0.8) 0%, rgba(139, 92, 246, 0.8) 50%, rgba(236, 72, 153, 0.8) 100%);
+        --gradient-button: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        --gradient-accent: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+        
+        /* Spacing tokens */
+        --space-xs: clamp(0.25rem, 2vw, 0.5rem);
+        --space-sm: clamp(0.5rem, 3vw, 0.75rem);
+        --space-md: clamp(0.75rem, 4vw, 1rem);
+        --space-lg: clamp(1rem, 5vw, 1.5rem);
+        --space-xl: clamp(1.5rem, 6vw, 2rem);
+        --space-2xl: clamp(2rem, 8vw, 3rem);
+        
+        /* Typography tokens with clamp() */
+        --text-xs: clamp(0.75rem, 2vw, 0.875rem);
+        --text-sm: clamp(0.875rem, 2.5vw, 1rem);
+        --text-base: clamp(1rem, 3vw, 1.125rem);
+        --text-lg: clamp(1.125rem, 3.5vw, 1.25rem);
+        --text-xl: clamp(1.25rem, 4vw, 1.5rem);
+        --text-2xl: clamp(1.5rem, 5vw, 2rem);
+        --text-3xl: clamp(1.875rem, 6vw, 2.5rem);
+        --text-4xl: clamp(2.25rem, 7vw, 3rem);
+        
+        /* Border radius tokens */
+        --radius-sm: clamp(0.375rem, 2vw, 0.5rem);
+        --radius-md: clamp(0.5rem, 3vw, 0.75rem);
+        --radius-lg: clamp(0.75rem, 4vw, 1rem);
+        --radius-xl: clamp(1rem, 5vw, 1.25rem);
+        
+        /* Transition tokens */
+        --transition-fast: 0.2s ease-out;
+        --transition-normal: 0.3s ease-out;
+        --transition-slow: 0.5s ease-out;
+        
+        /* Z-index tokens */
+        --z-dropdown: 100;
+        --z-sticky: 200;
+        --z-fixed: 300;
+        --z-modal: 400;
+        --z-toast: 500;
+        
+        /* Touch target sizes (minimum 44px) */
+        --touch-target-sm: 44px;
+        --touch-target-md: 48px;
+        --touch-target-lg: 52px;
+        
+        /* Safe area insets */
+        --safe-area-top: env(safe-area-inset-top, 0);
+        --safe-area-right: env(safe-area-inset-right, 0);
+        --safe-area-bottom: env(safe-area-inset-bottom, 0);
+        --safe-area-left: env(safe-area-inset-left, 0);
       }
-  
+      
+      /* Dark mode support */
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg-primary: #ffffff;
+          --bg-secondary: #f8fafc;
+          --bg-tertiary: #f1f5f9;
+          --bg-card: rgba(255, 255, 255, 0.9);
+          --bg-glass: rgba(255, 255, 255, 0.7);
+          --text-primary: #0f172a;
+          --text-secondary: rgba(15, 23, 42, 0.8);
+          --text-muted: rgba(15, 23, 42, 0.6);
+          --text-inverse: #f8fafc;
+          --border-primary: rgba(15, 23, 42, 0.1);
+          --border-secondary: rgba(15, 23, 42, 0.05);
+          --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.08);
+          --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.12);
+          --shadow-lg: 0 8px 32px rgba(15, 23, 42, 0.16);
+          --shadow-xl: 0 16px 48px rgba(15, 23, 42, 0.2);
+        }
+      }
+      
       * {
         margin: 0;
         padding: 0;
         box-sizing: border-box;
       }
-  
+      
+      html {
+        font-size: 16px;
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+        -moz-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+      }
+      
       body {
-        font-family: 'Montserrat', 'Noto Sans SC', sans-serif;
-        background-color: #0f172a;
+        font-family: 'Montserrat', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background-color: var(--bg-primary);
         background-image: 
-          radial-gradient(circle at 20% 35%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
-          radial-gradient(circle at 75% 60%, rgba(236, 72, 153, 0.15) 0%, transparent 50%);
+          radial-gradient(circle at 20% 35%, rgba(99, 102, 241, 0.12) 0%, transparent 50%),
+          radial-gradient(circle at 75% 60%, rgba(236, 72, 153, 0.12) 0%, transparent 50%);
         background-attachment: fixed;
         min-height: 100vh;
         color: var(--text-primary);
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        padding: 20px;
-        position: relative;
+        line-height: 1.6;
         overflow-x: hidden;
+        position: relative;
       }
   
       body::before {
@@ -255,26 +350,34 @@
         width: 100%;
         height: 100%;
         background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100%" height="100%" fill="none"/><rect width="1" height="1" fill="rgba(255,255,255,0.03)" x="20" y="20"/><rect width="1" height="1" fill="rgba(255,255,255,0.03)" x="40" y="40"/><rect width="1" height="1" fill="rgba(255,255,255,0.03)" x="60" y="60"/><rect width="1" height="1" fill="rgba(255,255,255,0.03)" x="80" y="80"/></svg>');
-        opacity: 0.5;
+        opacity: 0.3;
         z-index: -1;
       }
-  
+      
+      /* Main container with responsive layout */
       .container {
         width: 100%;
-        max-width: 900px;
-        background: var(--card-bg);
-        backdrop-filter: var(--backdrop-blur);
-        -webkit-backdrop-filter: var(--backdrop-blur);
-        border-radius: var(--border-radius);
-        padding: 40px;
-        box-shadow: var(--box-shadow);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+        max-width: min(1200px, 95vw);
+        margin: 0 auto;
+        padding: var(--space-xl);
+        padding-top: calc(var(--space-2xl) + var(--safe-area-top));
+        padding-bottom: calc(var(--space-xl) + var(--safe-area-bottom));
+        background: var(--bg-card);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-radius: var(--radius-xl);
+        border: 1px solid var(--border-primary);
+        box-shadow: var(--shadow-lg);
+        transition: transform var(--transition-normal), box-shadow var(--transition-normal);
         position: relative;
         overflow: hidden;
         z-index: 1;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-lg);
       }
-  
+      
+      /* Container glow effect */
       .container::before {
         content: '';
         position: absolute;
@@ -282,117 +385,137 @@
         left: -10px;
         right: -10px;
         bottom: -10px;
-        background: var(--bg-gradient);
+        background: var(--gradient-primary);
         z-index: -1;
         filter: blur(40px);
-        opacity: 0.15;
+        opacity: 0.1;
         pointer-events: none;
         animation: pulseGlow 8s ease-in-out infinite;
       }
-  
+      
       .container:hover {
-        transform: translateY(-5px);
-        box-shadow: var(--box-shadow-hover);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-xl);
       }
-  
+      
+      /* Typography with clamp() */
       h1 {
         font-weight: 600;
-        font-size: 2.4rem;
-        background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+        font-size: var(--text-4xl);
+        font-weight: 700;
+        background: var(--gradient-accent);
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
         text-align: center;
-        margin-bottom: 30px;
-        letter-spacing: 1px;
+        margin-bottom: var(--space-xl);
+        letter-spacing: -0.02em;
+        line-height: 1.2;
         position: relative;
         display: inline-block;
         width: 100%;
+        grid-column: 1 / -1;
       }
-  
+      
       h1::after {
         content: '';
         position: absolute;
-        bottom: -10px;
+        bottom: calc(-1 * var(--space-sm));
         left: 50%;
         transform: translateX(-50%);
-        width: 80px;
+        width: clamp(60px, 10vw, 100px);
         height: 3px;
-        background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+        background: var(--gradient-accent);
         border-radius: 3px;
       }
-  
+      
+      /* Pro badge */
       .pro-badge {
         position: absolute;
-        top: 15px;
-        right: 15px;
-        background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+        top: var(--space-md);
+        right: var(--space-md);
+        background: var(--gradient-button);
         color: white;
-        padding: 5px 12px;
+        padding: var(--space-xs) var(--space-md);
         border-radius: 20px;
-        font-size: 0.8rem;
+        font-size: var(--text-xs);
         font-weight: 600;
-        letter-spacing: 1px;
-        box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3);
+        letter-spacing: 0.05em;
+        box-shadow: var(--shadow-md);
         text-transform: uppercase;
+        z-index: 10;
       }
-  
+      
+      /* Input section */
       .input-wrapper {
         position: relative;
-        margin-bottom: 30px;
+        margin-bottom: var(--space-lg);
+        grid-column: 1 / -1;
       }
-  
+      
       .input-group {
-        display: flex;
-        border-radius: 12px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        border-radius: var(--radius-lg);
         overflow: hidden;
-        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
-        transition: transform var(--transition-fast);
+        box-shadow: var(--shadow-md);
+        transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+        background: var(--bg-glass);
+        border: 1px solid var(--border-secondary);
       }
-  
+      
       .input-group:focus-within {
-        transform: scale(1.02);
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        transform: scale(1.01);
+        box-shadow: var(--shadow-lg);
+        border-color: var(--border-focus);
       }
-  
+      
       input {
-        flex: 1;
-        padding: 18px 20px;
+        width: 100%;
+        padding: var(--space-lg) var(--space-md);
+        padding-left: var(--space-lg);
         border: none;
-        background: rgba(255, 255, 255, 0.1);
+        background: transparent;
         color: var(--text-primary);
-        font-size: 1.1rem;
+        font-size: var(--text-base);
         font-weight: 500;
         outline: none;
-        transition: background var(--transition-fast);
+        transition: all var(--transition-normal);
         font-family: inherit;
-        backdrop-filter: blur(5px);
+        min-height: var(--touch-target-md);
       }
-  
+      
       input::placeholder {
-        color: var(--text-secondary);
-        opacity: 0.8;
+        color: var(--text-muted);
+        opacity: 1;
       }
-  
+      
       input:focus {
-        background: rgba(255, 255, 255, 0.15);
+        background: rgba(255, 255, 255, 0.05);
       }
-  
+      
       button {
-        padding: 0 30px;
-        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        padding: var(--space-md) var(--space-xl);
+        background: var(--gradient-button);
         border: none;
         color: white;
-        font-size: 1.1rem;
+        font-size: var(--text-base);
         font-weight: 600;
         cursor: pointer;
-        transition: all var(--transition-fast);
-        letter-spacing: 0.5px;
+        transition: all var(--transition-normal);
+        letter-spacing: 0.02em;
         position: relative;
         overflow: hidden;
         font-family: inherit;
+        min-height: var(--touch-target-md);
+        min-width: var(--touch-target-lg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-xs);
+        white-space: nowrap;
       }
-  
+      
       button::before {
         content: '';
         position: absolute;
@@ -403,32 +526,41 @@
         background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
         transition: left 0.7s;
       }
-  
+      
       button:hover {
-        box-shadow: 0 5px 15px rgba(99, 102, 241, 0.4);
+        transform: translateY(-1px);
+        box-shadow: var(--shadow-glow);
       }
-  
+      
       button:hover::before {
         left: 100%;
       }
-  
+      
       button:active {
         transform: scale(0.98);
       }
-  
+      
+      button:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+        transform: none;
+      }
+      
+      /* Loading state */
       .loading {
         text-align: center;
-        margin: 30px 0;
+        margin: var(--space-xl) 0;
         display: none;
+        grid-column: 1 / -1;
       }
-  
+      
       .spinner {
         display: inline-block;
         position: relative;
-        width: 70px;
-        height: 70px;
+        width: clamp(60px, 15vw, 80px);
+        height: clamp(60px, 15vw, 80px);
       }
-  
+      
       .spinner div {
         position: absolute;
         border: 4px solid var(--primary-color);
@@ -436,11 +568,11 @@
         border-radius: 50%;
         animation: ripple 1.5s cubic-bezier(0, 0.2, 0.8, 1) infinite;
       }
-  
+      
       .spinner div:nth-child(2) {
         animation-delay: -0.5s;
       }
-  
+      
       @keyframes ripple {
         0% {
           top: 32px;
@@ -457,107 +589,234 @@
           opacity: 0;
         }
       }
-  
+      
       .loading-text {
-        margin-top: 15px;
+        margin-top: var(--space-md);
         color: var(--text-secondary);
-        font-size: 1rem;
+        font-size: var(--text-base);
         font-weight: 500;
-        letter-spacing: 0.5px;
+        letter-spacing: 0.02em;
         animation: pulse 1.5s infinite;
       }
-  
+      
       @keyframes pulse {
         0%, 100% { opacity: 1; }
         50% { opacity: 0.6; }
       }
-  
+      
+      /* Error state */
       .error {
-        background-color: rgba(239, 68, 68, 0.1);
+        background: rgba(239, 68, 68, 0.1);
         color: var(--error-color);
-        padding: 15px 20px;
-        border-radius: 12px;
-        margin: 20px 0;
+        padding: var(--space-lg);
+        border-radius: var(--radius-lg);
+        margin: var(--space-lg) 0;
         display: none;
         border-left: 4px solid var(--error-color);
         animation: slideInUp 0.4s ease-out;
-        box-shadow: 0 4px 15px rgba(239, 68, 68, 0.2);
+        box-shadow: var(--shadow-md);
+        grid-column: 1 / -1;
       }
-  
+      
       .error i {
-        margin-right: 10px;
+        margin-right: var(--space-sm);
+      }
+      
+      /* Success animation */
+      .success-animation {
+        display: flex;
+        justify-content: center;
+        margin: var(--space-xl) 0;
+        grid-column: 1 / -1;
+      }
+      
+      .checkmark {
+        width: clamp(60px, 15vw, 80px);
+        height: clamp(60px, 15vw, 80px);
+        border-radius: 50%;
+        display: block;
+        stroke-width: 2;
+        stroke: var(--success-color);
+        stroke-miterlimit: 10;
+        box-shadow: 0 0 20px var(--success-color);
+        animation: fill 0.4s ease-in-out 0.4s forwards, scale 0.3s ease-in-out 0.9s both;
+      }
+      
+      .checkmark__circle {
+        stroke-dasharray: 166;
+        stroke-dashoffset: 166;
+        stroke-width: 2;
+        stroke-miterlimit: 10;
+        stroke: var(--success-color);
+        fill: none;
+        animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+      }
+      
+      .checkmark__check {
+        transform-origin: 50% 50%;
+        stroke-dasharray: 48;
+        stroke-dashoffset: 48;
+        animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+      }
+      
+      @keyframes stroke {
+        100% {
+          stroke-dashoffset: 0;
+        }
+      }
+      
+      @keyframes scale {
+        0%, 100% {
+          transform: none;
+        }
+        50% {
+          transform: scale3d(1.1, 1.1, 1);
+        }
+      }
+      
+      @keyframes fill {
+        100% {
+          box-shadow: 0 0 15px var(--success-color);
+          background: var(--success-color);
+        }
       }
   
+      /* Results section with responsive tabs */
       .result {
-        margin-top: 30px;
         display: none;
         animation: fadeIn 0.8s;
+        grid-column: 1 / -1;
       }
-  
+      
       .result-header {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        margin-bottom: 25px;
-        padding-bottom: 15px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        margin-bottom: var(--space-lg);
+        padding-bottom: var(--space-md);
+        border-bottom: 1px solid var(--border-primary);
+        flex-wrap: wrap;
+        gap: var(--space-md);
       }
-  
+      
       .result-header h2 {
         font-weight: 600;
-        font-size: 1.6rem;
-        background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+        font-size: var(--text-2xl);
+        background: var(--gradient-accent);
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
       }
-  
+      
       .copy-btn {
-        background: rgba(255, 255, 255, 0.1);
-        border: none;
+        background: var(--bg-glass);
+        border: 1px solid var(--border-secondary);
         color: var(--text-primary);
-        padding: 8px 12px;
-        border-radius: 8px;
+        padding: var(--space-sm) var(--space-md);
+        border-radius: var(--radius-md);
         cursor: pointer;
-        font-size: 0.9rem;
+        font-size: var(--text-sm);
+        font-weight: 500;
         display: flex;
         align-items: center;
-        gap: 6px;
-        transition: all var(--transition-fast);
+        gap: var(--space-sm);
+        transition: all var(--transition-normal);
         backdrop-filter: blur(5px);
+        min-height: var(--touch-target-sm);
+        min-width: var(--touch-target-md);
+        justify-content: center;
       }
-  
+      
       .copy-btn:hover {
-        background: rgba(255, 255, 255, 0.2);
-        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        background: var(--bg-tertiary);
+        box-shadow: var(--shadow-sm);
+        transform: translateY(-1px);
       }
-  
+      
+      .copy-btn:active {
+        transform: scale(0.98);
+      }
+      
+      /* Tab navigation for mobile */
+      .result-tabs {
+        display: none;
+        margin-bottom: var(--space-lg);
+        background: var(--bg-glass);
+        border-radius: var(--radius-lg);
+        padding: var(--space-xs);
+        border: 1px solid var(--border-secondary);
+      }
+      
+      .tab-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-xs);
+      }
+      
+      .tab-button {
+        padding: var(--space-md);
+        background: transparent;
+        border: none;
+        color: var(--text-secondary);
+        font-size: var(--text-sm);
+        font-weight: 500;
+        cursor: pointer;
+        border-radius: var(--radius-md);
+        transition: all var(--transition-normal);
+        min-height: var(--touch-target-sm);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-xs);
+      }
+      
+      .tab-button.active {
+        background: var(--gradient-button);
+        color: white;
+        box-shadow: var(--shadow-sm);
+      }
+      
+      .tab-button:hover:not(.active) {
+        background: var(--bg-tertiary);
+        color: var(--text-primary);
+      }
+      
+      .tab-content {
+        display: none;
+      }
+      
+      .tab-content.active {
+        display: block;
+        animation: fadeIn 0.3s ease-out;
+      }
+      
+      /* Results grid layout */
       .result-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: 20px;
-        margin-bottom: 25px;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: var(--space-lg);
+        margin-bottom: var(--space-lg);
       }
-  
+      
       .result-item {
-        background: rgba(255, 255, 255, 0.05);
-        padding: 20px;
-        border-radius: 12px;
-        transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+        background: var(--bg-glass);
+        padding: var(--space-lg);
+        border-radius: var(--radius-lg);
+        transition: all var(--transition-normal);
         backdrop-filter: blur(5px);
-        border: 1px solid rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border-secondary);
         display: flex;
         flex-direction: column;
         position: relative;
         overflow: hidden;
       }
-  
+      
       .result-item:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
-        background: rgba(255, 255, 255, 0.08);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+        background: var(--bg-tertiary);
       }
-  
+      
       .result-item::after {
         content: '';
         position: absolute;
@@ -565,73 +824,66 @@
         left: 0;
         width: 100%;
         height: 3px;
-        background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+        background: var(--gradient-accent);
         transform: scaleX(0);
         transform-origin: left;
-        transition: transform var(--transition-fast);
+        transition: transform var(--transition-normal);
       }
-  
+      
       .result-item:hover::after {
         transform: scaleX(1);
       }
-  
+      
       .result-label {
         color: var(--text-secondary);
-        font-size: 0.9rem;
-        margin-bottom: 8px;
+        font-size: var(--text-sm);
+        margin-bottom: var(--space-sm);
         display: flex;
         align-items: center;
+        font-weight: 500;
       }
-  
+      
       .result-label i {
-        margin-right: 8px;
+        margin-right: var(--space-sm);
         color: var(--primary-color);
-        font-size: 1rem;
+        font-size: var(--text-base);
       }
-  
+      
       .result-value {
-        font-size: 1.2rem;
+        font-size: var(--text-lg);
         font-weight: 500;
         word-break: break-word;
+        line-height: 1.4;
       }
-  
+      
       .result-value.highlight {
-        background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+        background: var(--gradient-accent);
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
         font-weight: 600;
       }
-  
+      
+      /* Divider */
       .divider {
-        margin: 15px 0;
+        margin: var(--space-lg) 0;
         height: 1px;
-        background: rgba(255, 255, 255, 0.1);
+        background: var(--border-primary);
         width: 100%;
       }
-  
-      .map-container {
-        height: 300px;
-        width: 100%;
-        border-radius: 12px;
-        overflow: hidden;
-        margin-top: 25px;
-        position: relative;
-        box-shadow: var(--box-shadow);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-      }
-  
+      
+      /* Address box */
       .address-box {
         background: rgba(16, 185, 129, 0.1);
-        border-radius: 12px;
-        padding: 20px;
-        margin-top: 25px;
+        border-radius: var(--radius-lg);
+        padding: var(--space-lg);
+        margin-top: var(--space-lg);
         border-left: 4px solid var(--success-color);
         animation: fadeIn 0.8s;
         position: relative;
         overflow: hidden;
       }
-  
+      
       .address-box::before {
         content: '';
         position: absolute;
@@ -642,77 +894,101 @@
         background: linear-gradient(45deg, transparent, rgba(16, 185, 129, 0.05), transparent);
         animation: shimmer 2s infinite;
       }
-  
+      
       @keyframes shimmer {
         0% { transform: translateX(-100%); }
         100% { transform: translateX(100%); }
       }
-  
+      
       .address-title {
         display: flex;
         align-items: center;
-        margin-bottom: 15px;
-        font-size: 1.1rem;
+        margin-bottom: var(--space-md);
+        font-size: var(--text-lg);
         font-weight: 600;
         color: var(--success-color);
       }
-  
+      
       .address-title i {
-        margin-right: 10px;
+        margin-right: var(--space-sm);
       }
-  
+      
       .address-content {
-        font-size: 1.1rem;
+        font-size: var(--text-base);
         line-height: 1.6;
         position: relative;
         z-index: 1;
       }
-  
+      
+      /* Map container */
+      .map-container {
+        height: clamp(250px, 40vh, 400px);
+        width: 100%;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        margin-top: var(--space-lg);
+        position: relative;
+        box-shadow: var(--shadow-lg);
+        border: 1px solid var(--border-primary);
+      }
+      
+      .map-container iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+      }
+      
+      /* Footer */
       .footer {
         text-align: center;
-        margin-top: 40px;
-        color: var(--text-secondary);
-        font-size: 0.9rem;
+        margin-top: var(--space-2xl);
+        color: var(--text-muted);
+        font-size: var(--text-sm);
         opacity: 0.8;
         line-height: 1.6;
+        grid-column: 1 / -1;
       }
-  
+      
       .footer p:first-child {
-        margin-bottom: 8px;
+        margin-bottom: var(--space-sm);
         font-weight: 500;
       }
-  
+      
       .footer a {
         color: var(--primary-color);
         text-decoration: none;
-        transition: color var(--transition-fast);
+        transition: color var(--transition-normal);
       }
-  
+      
       .footer a:hover {
         color: var(--accent-color);
         text-decoration: underline;
       }
-  
+      
+      /* Tooltip */
       .tooltip {
         position: relative;
         display: inline-block;
       }
-  
+      
       .tooltip:hover::after {
         content: attr(data-tooltip);
         position: absolute;
         bottom: 125%;
         left: 50%;
         transform: translateX(-50%);
-        padding: 8px 12px;
-        background: rgba(0, 0, 0, 0.8);
+        padding: var(--space-sm) var(--space-md);
+        background: rgba(0, 0, 0, 0.9);
         color: white;
-        border-radius: 6px;
-        font-size: 0.85rem;
+        border-radius: var(--radius-sm);
+        font-size: var(--text-xs);
         white-space: nowrap;
-        z-index: 10;
+        z-index: var(--z-dropdown);
+        max-width: 200px;
+        white-space: normal;
+        text-align: center;
       }
-  
+      
       .tooltip:hover::before {
         content: '';
         position: absolute;
@@ -721,176 +997,551 @@
         transform: translateX(-50%);
         border-width: 6px;
         border-style: solid;
-        border-color: rgba(0, 0, 0, 0.8) transparent transparent transparent;
-        z-index: 10;
+        border-color: rgba(0, 0, 0, 0.9) transparent transparent transparent;
+        z-index: var(--z-dropdown);
       }
-  
-      /* 添加抖动动画效果 */
+      
+      /* Shake animation */
       .shake {
         animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
         transform: translate3d(0, 0, 0);
       }
-  
+      
       @keyframes shake {
         10%, 90% { transform: translate3d(-1px, 0, 0); }
         20%, 80% { transform: translate3d(2px, 0, 0); }
         30%, 50%, 70% { transform: translate3d(-3px, 0, 0); }
         40%, 60% { transform: translate3d(3px, 0, 0); }
       }
-  
-      /* Animations */
+      
+      /* Core animations */
       @keyframes fadeIn {
         from { opacity: 0; transform: translateY(20px); }
         to { opacity: 1; transform: translateY(0); }
       }
-  
+      
       @keyframes slideInUp {
         from { opacity: 0; transform: translateY(20px); }
         to { opacity: 1; transform: translateY(0); }
       }
-  
+      
       @keyframes pulseGlow {
-        0%, 100% { opacity: 0.15; }
-        50% { opacity: 0.3; }
+        0%, 100% { opacity: 0.1; }
+        50% { opacity: 0.2; }
       }
-  
+      
       @keyframes float {
         0%, 100% { transform: translateY(0); }
         50% { transform: translateY(-10px); }
       }
-  
+      
+      /* Background particles */
       .particle {
-        position: absolute;
+        position: fixed;
         border-radius: 50%;
-        background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+        background: var(--gradient-accent);
         pointer-events: none;
         z-index: 0;
         opacity: 0.4;
         animation: float 6s infinite;
       }
-  
-      /* Responsive styles */
-      @media (max-width: 768px) {
-        .container {
-          padding: 30px 20px;
-        }
-  
-        h1 {
-          font-size: 1.8rem;
-        }
-  
-        .result-grid {
-          grid-template-columns: 1fr;
-        }
-  
-        .map-container {
-          height: 250px;
-        }
-  
-        .input-group {
-          flex-direction: column;
-          border-radius: 12px;
-          overflow: hidden;
-        }
-  
-        input {
-          border-radius: 12px 12px 0 0;
-          padding: 15px;
-        }
-  
-        button {
-          width: 100%;
-          padding: 15px;
-          border-radius: 0 0 12px 12px;
-        }
-      }
-  
-      /* Success Animation */
-      .success-animation {
-        display: flex;
-        justify-content: center;
-        margin: 30px 0;
-      }
-  
-      .checkmark {
-        width: 80px;
-        height: 80px;
-        border-radius: 50%;
-        display: block;
-        stroke-width: 2;
-        stroke: var(--success-color);
-        stroke-miterlimit: 10;
-        box-shadow: 0 0 20px var(--success-color);
-        animation: fill 0.4s ease-in-out 0.4s forwards, scale 0.3s ease-in-out 0.9s both;
-      }
-  
-      .checkmark__circle {
-        stroke-dasharray: 166;
-        stroke-dashoffset: 166;
-        stroke-width: 2;
-        stroke-miterlimit: 10;
-        stroke: var(--success-color);
-        fill: none;
-        animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
-      }
-  
-      .checkmark__check {
-        transform-origin: 50% 50%;
-        stroke-dasharray: 48;
-        stroke-dashoffset: 48;
-        animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
-      }
-  
-      @keyframes stroke {
-        100% {
-          stroke-dashoffset: 0;
-        }
-      }
-  
-      @keyframes scale {
-        0%, 100% {
-          transform: none;
-        }
-        50% {
-          transform: scale3d(1.1, 1.1, 1);
-        }
-      }
-  
-      @keyframes fill {
-        100% {
-          box-shadow: 0 0 15px var(--success-color);
-          background: var(--success-color);
-        }
-      }
-  
-      /* Copy Success Animation */
+      
+      /* Copy success notification */
       @keyframes copied {
         0% { opacity: 0; transform: translateY(10px); }
         10% { opacity: 1; transform: translateY(0); }
         90% { opacity: 1; transform: translateY(0); }
         100% { opacity: 0; transform: translateY(-10px); }
       }
-  
+      
       .copy-alert {
         position: fixed;
-        bottom: 20px;
-        right: 20px;
-        background: rgba(16, 185, 129, 0.9);
+        bottom: var(--space-lg);
+        right: var(--space-lg);
+        background: var(--success-color);
         color: white;
-        padding: 12px 20px;
-        border-radius: 8px;
+        padding: var(--space-md) var(--space-lg);
+        border-radius: var(--radius-md);
         display: flex;
         align-items: center;
-        gap: 10px;
-        box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3);
-        z-index: 1000;
+        gap: var(--space-sm);
+        box-shadow: var(--shadow-lg);
+        z-index: var(--z-toast);
         animation: copied 2s ease-in-out forwards;
         backdrop-filter: blur(5px);
+        max-width: calc(100vw - var(--space-xl) * 2);
+      }
+      
+      .copy-alert i {
+        font-size: var(--text-lg);
       }
   
-      .copy-alert i {
-        font-size: 1.2rem;
+      /* Responsive design system */
+      
+      /* Large desktop (1200px+) */
+      @media (min-width: 1200px) {
+        .container {
+          max-width: 1100px;
+        }
+        
+        .result-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
       }
+      
+      /* Desktop (1024px - 1199px) */
+      @media (max-width: 1199px) and (min-width: 1024px) {
+        .container {
+          max-width: 960px;
+        }
+        
+        .result-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      
+      /* Tablet (768px - 1023px) */
+      @media (max-width: 1023px) and (min-width: 768px) {
+        .container {
+          padding: var(--space-xl) var(--space-lg);
+        }
+        
+        .result-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: var(--space-md);
+        }
+        
+        h1 {
+          font-size: var(--text-3xl);
+        }
+        
+        .input-group {
+          grid-template-columns: 1fr auto;
+        }
+      }
+      
+      /* Mobile large (600px - 767px) */
+      @media (max-width: 767px) and (min-width: 600px) {
+        body {
+          padding: 0;
+        }
+        
+        .container {
+          padding: var(--space-lg);
+          padding-top: calc(var(--space-xl) + var(--safe-area-top));
+          padding-bottom: calc(var(--space-lg) + var(--safe-area-bottom));
+          border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+          min-height: 100vh;
+          margin: 0;
+          max-width: 100%;
+        }
+        
+        h1 {
+          font-size: var(--text-2xl);
+          margin-bottom: var(--space-lg);
+        }
+        
+        .pro-badge {
+          top: var(--space-sm);
+          right: var(--space-sm);
+          padding: var(--space-xs) var(--space-sm);
+          font-size: 0.7rem;
+        }
+        
+        .input-group {
+          grid-template-columns: 1fr;
+          gap: var(--space-sm);
+        }
+        
+        input {
+          padding: var(--space-md);
+          border-radius: var(--radius-md);
+        }
+        
+        button {
+          padding: var(--space-md);
+          border-radius: var(--radius-md);
+          min-height: var(--touch-target-lg);
+        }
+        
+        .result-grid {
+          grid-template-columns: 1fr;
+          gap: var(--space-md);
+        }
+        
+        .result-item {
+          padding: var(--space-md);
+        }
+        
+        .map-container {
+          height: clamp(200px, 35vh, 300px);
+        }
+        
+        .copy-alert {
+          bottom: var(--space-md);
+          right: var(--space-md);
+          left: var(--space-md);
+          max-width: none;
+        }
+      }
+      
+      /* Mobile medium (480px - 599px) */
+      @media (max-width: 599px) and (min-width: 480px) {
+        body {
+          padding: 0;
+        }
+        
+        .container {
+          padding: var(--space-md);
+          padding-top: calc(var(--space-xl) + var(--safe-area-top));
+          padding-bottom: calc(var(--space-md) + var(--safe-area-bottom));
+          border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+          min-height: 100vh;
+          margin: 0;
+          max-width: 100%;
+        }
+        
+        h1 {
+          font-size: var(--text-2xl);
+          margin-bottom: var(--space-lg);
+        }
+        
+        .pro-badge {
+          display: none;
+        }
+        
+        .input-group {
+          grid-template-columns: 1fr;
+          gap: var(--space-sm);
+        }
+        
+        input {
+          padding: var(--space-md);
+          border-radius: var(--radius-md);
+          font-size: var(--text-base);
+        }
+        
+        button {
+          padding: var(--space-md);
+          border-radius: var(--radius-md);
+          min-height: var(--touch-target-lg);
+          font-size: var(--text-base);
+        }
+        
+        .result-grid {
+          grid-template-columns: 1fr;
+          gap: var(--space-sm);
+        }
+        
+        .result-item {
+          padding: var(--space-md);
+        }
+        
+        .result-header {
+          flex-direction: column;
+          align-items: stretch;
+          gap: var(--space-md);
+        }
+        
+        .copy-btn {
+          width: 100%;
+          justify-content: center;
+        }
+        
+        .map-container {
+          height: clamp(200px, 35vh, 280px);
+        }
+        
+        .copy-alert {
+          bottom: var(--space-md);
+          right: var(--space-md);
+          left: var(--space-md);
+          max-width: none;
+        }
+      }
+      
+      /* Mobile small (375px - 479px) */
+      @media (max-width: 479px) and (min-width: 375px) {
+        body {
+          padding: 0;
+        }
+        
+        .container {
+          padding: var(--space-md);
+          padding-top: calc(var(--space-lg) + var(--safe-area-top));
+          padding-bottom: calc(var(--space-md) + var(--safe-area-bottom));
+          border-radius: var(--radius-md) var(--radius-md) 0 0;
+          min-height: 100vh;
+          margin: 0;
+          max-width: 100%;
+        }
+        
+        h1 {
+          font-size: var(--text-xl);
+          margin-bottom: var(--space-md);
+        }
+        
+        .pro-badge {
+          display: none;
+        }
+        
+        .input-group {
+          grid-template-columns: 1fr;
+          gap: var(--space-xs);
+        }
+        
+        input {
+          padding: var(--space-md);
+          border-radius: var(--radius-md);
+          font-size: var(--text-sm);
+        }
+        
+        button {
+          padding: var(--space-md);
+          border-radius: var(--radius-md);
+          min-height: var(--touch-target-lg);
+          font-size: var(--text-sm);
+        }
+        
+        .result-grid {
+          grid-template-columns: 1fr;
+          gap: var(--space-sm);
+        }
+        
+        .result-item {
+          padding: var(--space-md);
+        }
+        
+        .result-header {
+          flex-direction: column;
+          align-items: stretch;
+          gap: var(--space-sm);
+        }
+        
+        .copy-btn {
+          width: 100%;
+          justify-content: center;
+        }
+        
+        .map-container {
+          height: clamp(180px, 30vh, 250px);
+        }
+        
+        .copy-alert {
+          bottom: var(--space-md);
+          right: var(--space-md);
+          left: var(--space-md);
+          max-width: none;
+        }
+        
+        /* Enable tabs for mobile */
+        .result-tabs {
+          display: block;
+        }
+        
+        .tab-content:not(.active) {
+          display: none;
+        }
+        
+        .address-box, .map-container {
+          margin-top: var(--space-md);
+        }
+      }
+      
+      /* Mobile extra small (≤374px) */
+      @media (max-width: 374px) {
+        body {
+          padding: 0;
+          font-size: 14px;
+        }
+        
+        .container {
+          padding: var(--space-sm);
+          padding-top: calc(var(--space-lg) + var(--safe-area-top));
+          padding-bottom: calc(var(--space-sm) + var(--safe-area-bottom));
+          border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+          min-height: 100vh;
+          margin: 0;
+          max-width: 100%;
+        }
+        
+        h1 {
+          font-size: var(--text-lg);
+          margin-bottom: var(--space-md);
+        }
+        
+        .pro-badge {
+          display: none;
+        }
+        
+        .input-group {
+          grid-template-columns: 1fr;
+          gap: 0;
+        }
+        
+        input {
+          padding: var(--space-md);
+          border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+          font-size: var(--text-sm);
+        }
+        
+        button {
+          padding: var(--space-md);
+          border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+          min-height: var(--touch-target-lg);
+          font-size: var(--text-sm);
+        }
+        
+        .result-grid {
+          grid-template-columns: 1fr;
+          gap: var(--space-xs);
+        }
+        
+        .result-item {
+          padding: var(--space-sm);
+        }
+        
+        .result-header {
+          flex-direction: column;
+          align-items: stretch;
+          gap: var(--space-sm);
+        }
+        
+        .copy-btn {
+          width: 100%;
+          justify-content: center;
+          padding: var(--space-sm);
+        }
+        
+        .map-container {
+          height: clamp(160px, 25vh, 220px);
+        }
+        
+        .copy-alert {
+          bottom: var(--space-sm);
+          right: var(--space-sm);
+          left: var(--space-sm);
+          max-width: none;
+          padding: var(--space-sm);
+        }
+        
+        /* Enable tabs for mobile */
+        .result-tabs {
+          display: block;
+        }
+        
+        .tab-content:not(.active) {
+          display: none;
+        }
+        
+        .address-box, .map-container {
+          margin-top: var(--space-sm);
+        }
+        
+        .address-box {
+          padding: var(--space-sm);
+        }
+        
+        .tab-button {
+          padding: var(--space-sm);
+          font-size: var(--text-xs);
+        }
+      }
+      
+      /* Landscape orientation adjustments */
+      @media (max-height: 500px) and (orientation: landscape) {
+        .container {
+          padding-top: var(--space-md);
+          padding-bottom: var(--space-md);
+          min-height: auto;
+        }
+        
+        h1 {
+          font-size: var(--text-xl);
+          margin-bottom: var(--space-md);
+        }
+        
+        .map-container {
+          height: clamp(120px, 20vh, 180px);
+        }
+        
+        .particle {
+          display: none;
+        }
+      }
+      
+      /* Touch device optimizations */
+      @media (hover: none) and (pointer: coarse) {
+        button, .copy-btn, .tab-button {
+          min-height: var(--touch-target-lg);
+        }
+        
+        .result-item:hover,
+        button:hover,
+        .copy-btn:hover,
+        .tab-button:hover {
+          transform: none;
+        }
+        
+        button:active,
+        .copy-btn:active,
+        .tab-button:active {
+          transform: scale(0.95);
+        }
+      }
+      
+      /* High DPI displays */
+      @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+        .container::before {
+          filter: blur(60px);
+        }
+        
+        .particle {
+          filter: blur(0.5px);
+        }
+      }
+      
+      /* Reduced motion preferences */
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+        
+        .particle {
+          display: none;
+        }
+      }
+      
+      /* Print styles */
+      @media print {
+        body {
+          background: white;
+          color: black;
+        }
+        
+        .container {
+          box-shadow: none;
+          border: 1px solid #ccc;
+          background: white;
+        }
+        
+        .particle,
+        .result-tabs,
+        .copy-btn,
+        .pro-badge,
+        .map-container {
+          display: none !important;
+        }
+        
+        .tab-content {
+          display: block !important;
+        }
+      }
+  
     </style>
   </head>
   <body>
@@ -934,68 +1585,87 @@
           </button>
         </div>
         
-        <div class="result-grid">
-          <div class="result-item">
-            <div class="result-label">
-              <i class="fas fa-network-wired"></i>
-              <span>IP 地址</span>
-            </div>
-            <div class="result-value highlight" id="resultIP">255.255.255.255</div>
-          </div>
-          
-          <div class="result-item">
-            <div class="result-label">
-              <i class="fas fa-globe-asia"></i>
-              <span>国家</span>
-            </div>
-            <div class="result-value" id="resultCountry">中国</div>
-          </div>
-          
-          <div class="result-item">
-            <div class="result-label">
+        <!-- Tab navigation for mobile -->
+        <div class="result-tabs">
+          <div class="tab-list">
+            <button class="tab-button active" data-tab="details">
+              <i class="fas fa-info-circle"></i>
+              <span>详细信息</span>
+            </button>
+            <button class="tab-button" data-tab="map">
               <i class="fas fa-map"></i>
-              <span>省份</span>
-            </div>
-            <div class="result-value" id="resultProvince">北京市</div>
-          </div>
-          
-          <div class="result-item">
-            <div class="result-label">
-              <i class="fas fa-city"></i>
-              <span>城市</span>
-            </div>
-            <div class="result-value" id="resultCity">北京市</div>
-          </div>
-          
-          <div class="result-item">
-            <div class="result-label">
-              <i class="fas fa-building"></i>
-              <span>区县</span>
-            </div>
-            <div class="result-value" id="resultDistrict">海淀区</div>
-          </div>
-          
-          <div class="result-item">
-            <div class="result-label">
-              <i class="fas fa-map-marker-alt"></i>
-              <span>经纬度</span>
-            </div>
-            <div class="result-value" id="resultCoords">39.9042, 116.4074</div>
+              <span>地图位置</span>
+            </button>
           </div>
         </div>
         
-        <div class="address-box">
-          <div class="address-title">
-            <i class="fas fa-map-marked-alt"></i>
-            <span>详细地址</span>
+        <!-- Tab content -->
+        <div class="tab-content active" id="details-tab">
+          <div class="result-grid">
+            <div class="result-item">
+              <div class="result-label">
+                <i class="fas fa-network-wired"></i>
+                <span>IP 地址</span>
+              </div>
+              <div class="result-value highlight" id="resultIP">255.255.255.255</div>
+            </div>
+            
+            <div class="result-item">
+              <div class="result-label">
+                <i class="fas fa-globe-asia"></i>
+                <span>国家</span>
+              </div>
+              <div class="result-value" id="resultCountry">中国</div>
+            </div>
+            
+            <div class="result-item">
+              <div class="result-label">
+                <i class="fas fa-map"></i>
+                <span>省份</span>
+              </div>
+              <div class="result-value" id="resultProvince">北京市</div>
+            </div>
+            
+            <div class="result-item">
+              <div class="result-label">
+                <i class="fas fa-city"></i>
+                <span>城市</span>
+              </div>
+              <div class="result-value" id="resultCity">北京市</div>
+            </div>
+            
+            <div class="result-item">
+              <div class="result-label">
+                <i class="fas fa-building"></i>
+                <span>区县</span>
+              </div>
+              <div class="result-value" id="resultDistrict">海淀区</div>
+            </div>
+            
+            <div class="result-item">
+              <div class="result-label">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>经纬度</span>
+              </div>
+              <div class="result-value" id="resultCoords">39.9042, 116.4074</div>
+            </div>
           </div>
-          <div class="address-content" id="resultDetail">
-            中国 北京市 海淀区 中关村
+          
+          <div class="address-box">
+            <div class="address-title">
+              <i class="fas fa-map-marked-alt"></i>
+              <span>详细地址</span>
+            </div>
+            <div class="address-content" id="resultDetail">
+              中国 北京市 海淀区 中关村
+            </div>
           </div>
         </div>
         
-        <div class="map-container" id="mapContainer">
-          <iframe id="mapFrame" width="100%" height="100%" frameborder="0" style="border:0" allowfullscreen></iframe>
+        <div class="tab-content" id="map-tab">
+          <div class="map-container" id="mapContainer">
+            <iframe id="mapFrame" width="100%" height="100%" frameborder="0" style="border:0" allowfullscreen></iframe>
+          </div>
         </div>
       </div>
       
@@ -1007,239 +1677,272 @@
     </div>
     
     <script>
-      document.addEventListener('DOMContentLoaded', () => {
-        // 添加背景粒子效果
-        createParticles();
-        
-        const ipInput = document.getElementById('ipInput');
-        const queryBtn = document.getElementById('queryBtn');
-        const loading = document.getElementById('loading');
-        const error = document.getElementById('error');
-        const errorText = document.getElementById('errorText');
-        const result = document.getElementById('result');
-        const successAnimation = document.getElementById('successAnimation');
-        const copyResultBtn = document.getElementById('copyResultBtn');
-        
-        // 添加IP验证正则表达式
-        const ipRegex = /^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/;
-        
-        // 检查 IP 是否为内网地址或保留地址
-        function isReservedIP(ip) {
-          // 将 IP 地址分割为四个部分
-          const octets = ip.split('.').map(Number);
+        document.addEventListener('DOMContentLoaded', () => {
+          // 添加背景粒子效果
+          createParticles();
           
-          // 内网地址检查
-          // 10.0.0.0/8
-          if (octets[0] === 10) return true;
+          const ipInput = document.getElementById('ipInput');
+          const queryBtn = document.getElementById('queryBtn');
+          const loading = document.getElementById('loading');
+          const error = document.getElementById('error');
+          const errorText = document.getElementById('errorText');
+          const result = document.getElementById('result');
+          const successAnimation = document.getElementById('successAnimation');
+          const copyResultBtn = document.getElementById('copyResultBtn');
           
-          // 172.16.0.0/12
-          if (octets[0] === 172 && (octets[1] >= 16 && octets[1] <= 31)) return true;
+          // Tab functionality
+          const tabButtons = document.querySelectorAll('.tab-button');
+          const tabContents = document.querySelectorAll('.tab-content');
           
-          // 192.168.0.0/16
-          if (octets[0] === 192 && octets[1] === 168) return true;
+          // 添加IP验证正则表达式
+          const ipRegex = /^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/;
           
-          // 169.254.0.0/16 (APIPA)
-          if (octets[0] === 169 && octets[1] === 254) return true;
+          // Tab switching functionality
+          tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+              const targetTab = button.getAttribute('data-tab');
+              
+              // Remove active class from all buttons and contents
+              tabButtons.forEach(btn => btn.classList.remove('active'));
+              tabContents.forEach(content => content.classList.remove('active'));
+              
+              // Add active class to clicked button and corresponding content
+              button.classList.add('active');
+              document.getElementById(\`\${targetTab}-tab\`).classList.add('active');
+            });
+          });
           
-          // 其他保留地址
-          // 127.0.0.0/8 (环回地址)
-          if (octets[0] === 127) return true;
-          
-          // 0.0.0.0/8
-          if (octets[0] === 0) return true;
-          
-          // 100.64.0.0/10 (运营商NAT)
-          if (octets[0] === 100 && (octets[1] >= 64 && octets[1] <= 127)) return true;
-          
-          // 192.0.0.0/24
-          if (octets[0] === 192 && octets[1] === 0 && octets[2] === 0) return true;
-          
-          // 192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24 (文档和示例)
-          if (
-            (octets[0] === 192 && octets[1] === 0 && octets[2] === 2) ||
-            (octets[0] === 198 && octets[1] === 51 && octets[2] === 100) ||
-            (octets[0] === 203 && octets[1] === 0 && octets[2] === 113)
-          ) return true;
-          
-          // 224.0.0.0/4 (多播地址)
-          if (octets[0] >= 224 && octets[0] <= 239) return true;
-          
-          // 240.0.0.0/4 (保留用于将来使用和研究)
-          if (octets[0] >= 240) return true;
-          
-          // 255.255.255.255 (广播地址)
-          if (octets[0] === 255 && octets[1] === 255 && octets[2] === 255 && octets[3] === 255) return true;
-          
-          return false;
-        }
-        
-        // 自动获取用户当前IP
-        setTimeout(async () => {
-          try {
-            showLoading('正在获取您的IP地址...');
+          // 检查 IP 是否为内网地址或保留地址
+          function isReservedIP(ip) {
+            // 将 IP 地址分割为四个部分
+            const octets = ip.split('.').map(Number);
             
-            const response = await fetch('/api/clientip');
-            const data = await response.json();
+            // 内网地址检查
+            // 10.0.0.0/8
+            if (octets[0] === 10) return true;
             
-            if (data.ip && data.ip !== '未知IP') {
-              ipInput.value = data.ip;
-              // 自动查询当前IP
-              queryIP(data.ip);
-            } else {
+            // 172.16.0.0/12
+            if (octets[0] === 172 && (octets[1] >= 16 && octets[1] <= 31)) return true;
+            
+            // 192.168.0.0/16
+            if (octets[0] === 192 && octets[1] === 168) return true;
+            
+            // 169.254.0.0/16 (APIPA)
+            if (octets[0] === 169 && octets[1] === 254) return true;
+            
+            // 其他保留地址
+            // 127.0.0.0/8 (环回地址)
+            if (octets[0] === 127) return true;
+            
+            // 0.0.0.0/8
+            if (octets[0] === 0) return true;
+            
+            // 100.64.0.0/10 (运营商NAT)
+            if (octets[0] === 100 && (octets[1] >= 64 && octets[1] <= 127)) return true;
+            
+            // 192.0.0.0/24
+            if (octets[0] === 192 && octets[1] === 0 && octets[2] === 0) return true;
+            
+            // 192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24 (文档和示例)
+            if (
+              (octets[0] === 192 && octets[1] === 0 && octets[2] === 2) ||
+              (octets[0] === 198 && octets[1] === 51 && octets[2] === 100) ||
+              (octets[0] === 203 && octets[1] === 0 && octets[2] === 113)
+            ) return true;
+            
+            // 224.0.0.0/4 (多播地址)
+            if (octets[0] >= 224 && octets[0] <= 239) return true;
+            
+            // 240.0.0.0/4 (保留用于将来使用和研究)
+            if (octets[0] >= 240) return true;
+            
+            // 255.255.255.255 (广播地址)
+            if (octets[0] === 255 && octets[1] === 255 && octets[2] === 255 && octets[3] === 255) return true;
+            
+            return false;
+          }
+          
+          // 自动获取用户当前IP
+          setTimeout(async () => {
+            try {
+              showLoading('正在获取您的IP地址...');
+              
+              const response = await fetch('/api/clientip');
+              const data = await response.json();
+              
+              if (data.ip && data.ip !== '未知IP') {
+                ipInput.value = data.ip;
+                // 自动查询当前IP
+                queryIP(data.ip);
+              } else {
+                hideLoading();
+              }
+            } catch (err) {
+              console.error('获取客户端IP失败:', err);
               hideLoading();
             }
-          } catch (err) {
-            console.error('获取客户端IP失败:', err);
-            hideLoading();
-          }
-        }, 500);
-        
-        // 输入框添加回车事件处理
-        ipInput.addEventListener('keypress', (e) => {
-          if (e.key === 'Enter') {
-            handleQuery();
-          }
-        });
-        
-        // 查询按钮点击事件
-        queryBtn.addEventListener('click', handleQuery);
-        
-        // 复制结果按钮点击事件
-        copyResultBtn.addEventListener('click', copyResults);
-        
-        function handleQuery() {
-          const ip = ipInput.value.trim();
-          if (!ip) {
-            showError('请输入有效的IP地址');
-            return;
-          }
+          }, 500);
           
-          // 前端验证IP格式
-          if (!ipRegex.test(ip)) {
-            showError('无效的IP地址格式，请输入如 123.123.123.123 的IP地址');
-            return;
-          }
+          // 输入框添加回车事件处理
+          ipInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+              handleQuery();
+            }
+          });
           
-          // 前端检查内网IP和保留地址
-          if (isReservedIP(ip)) {
-            showError('不支持查询内网IP或保留地址');
-            return;
-          }
+          // 查询按钮点击事件
+          queryBtn.addEventListener('click', handleQuery);
           
-          queryIP(ip);
-        }
-        
-        async function queryIP(ip) {
-          // 显示加载状态
-          showLoading('正在查询 IP 地理位置信息...');
-          hideError();
-          hideResult();
+          // 复制结果按钮点击事件
+          copyResultBtn.addEventListener('click', copyResults);
           
-          try {
-            const response = await fetch('/api/query', {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json'
-              },
-              body: JSON.stringify({ ip })
-            });
-            
-            const data = await response.json();
-            
-            if (data.error) {
-              showError(data.error);
+          function handleQuery() {
+            const ip = ipInput.value.trim();
+            if (!ip) {
+              showError('请输入有效的IP地址');
               return;
             }
             
-            // 显示成功动画
-            showSuccessAnimation().then(() => {
-              // 填充结果
-              document.getElementById('resultIP').textContent = data.ip;
-              document.getElementById('resultCountry').textContent = data.location.country || '未知';
-              document.getElementById('resultProvince').textContent = data.location.province || '未知';
-              document.getElementById('resultCity').textContent = data.location.city || '未知';
-              document.getElementById('resultDistrict').textContent = data.location.district || '未知';
-              document.getElementById('resultCoords').textContent = \`\${data.location.lat}, \${data.location.lng}\`;
-              
-              // 组合详细地址
-              let detailAddress = \`\${data.location.country || ''} \${data.location.province || ''} \${data.location.city || ''} \${data.location.district || ''}\`.trim();
-              if (data.location.detail) {
-                detailAddress += \` \${data.location.detail}\`;
-              }
-              document.getElementById('resultDetail').textContent = detailAddress || '无详细地址信息';
-              
-              // 更新地图
-              updateMap(data.location.lat, data.location.lng);
-              
-              // 显示结果
-              showResult();
-            });
+            // 前端验证IP格式
+            if (!ipRegex.test(ip)) {
+              showError('无效的IP地址格式，请输入如 123.123.123.123 的IP地址');
+              return;
+            }
             
-          } catch (err) {
-            showError('查询失败，请稍后重试');
-            console.error('查询失败:', err);
+            // 前端检查内网IP和保留地址
+            if (isReservedIP(ip)) {
+              showError('不支持查询内网IP或保留地址');
+              return;
+            }
+            
+            queryIP(ip);
           }
-        }
-        
-        function showLoading(message = '正在查询 IP 地理位置信息...') {
-          document.querySelector('.loading-text').textContent = message;
-          loading.style.display = 'block';
-          // 禁用按钮和输入框
-          queryBtn.disabled = true;
-          ipInput.disabled = true;
-          // 添加加载状态样式
-          queryBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>&nbsp; 查询中...';
-        }
-        
-        function hideLoading() {
-          loading.style.display = 'none';
-          // 启用按钮和输入框
-          queryBtn.disabled = false;
-          ipInput.disabled = false;
-          // 恢复按钮文本
-          queryBtn.innerHTML = '<i class="fas fa-search"></i>&nbsp; 精准定位';
-        }
-        
-        function showError(message) {
-          errorText.textContent = message;
-          error.style.display = 'block';
-          hideLoading();
           
-          // 添加抖动效果
-          ipInput.classList.add('shake');
-          setTimeout(() => ipInput.classList.remove('shake'), 500);
-        }
-        
-        function hideError() {
-          error.style.display = 'none';
-        }
-        
-        function showResult() {
-          result.style.display = 'block';
+          async function queryIP(ip) {
+            // 显示加载状态
+            showLoading('正在查询 IP 地理位置信息...');
+            hideError();
+            hideResult();
+            
+            try {
+              const response = await fetch('/api/query', {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ ip })
+              });
+              
+              const data = await response.json();
+              
+              if (data.error) {
+                showError(data.error);
+                return;
+              }
+              
+              // 显示成功动画
+              showSuccessAnimation().then(() => {
+                // 填充结果
+                document.getElementById('resultIP').textContent = data.ip;
+                document.getElementById('resultCountry').textContent = data.location.country || '未知';
+                document.getElementById('resultProvince').textContent = data.location.province || '未知';
+                document.getElementById('resultCity').textContent = data.location.city || '未知';
+                document.getElementById('resultDistrict').textContent = data.location.district || '未知';
+                document.getElementById('resultCoords').textContent = \`\${data.location.lat}, \${data.location.lng}\`;
+                
+                // 组合详细地址
+                let detailAddress = \`\${data.location.country || ''} \${data.location.province || ''} \${data.location.city || ''} \${data.location.district || ''}\`.trim();
+                if (data.location.detail) {
+                  detailAddress += \` \${data.location.detail}\`;
+                }
+                document.getElementById('resultDetail').textContent = detailAddress || '无详细地址信息';
+                
+                // 更新地图
+                updateMap(data.location.lat, data.location.lng);
+                
+                // 显示结果
+                showResult();
+              });
+              
+            } catch (err) {
+              showError('查询失败，请稍后重试');
+              console.error('查询失败:', err);
+            }
+          }
           
-          // 为每个结果项添加渐入动画
-          const items = document.querySelectorAll('.result-item');
-          items.forEach((item, index) => {
-            item.style.animation = \`fadeIn 0.5s ease \${index * 0.1}s both\`;
-          });
-        }
-        
-        function hideResult() {
-          result.style.display = 'none';
-        }
-        
-        function showSuccessAnimation() {
-          return new Promise(resolve => {
-            successAnimation.style.display = 'flex';
+          function showLoading(message = '正在查询 IP 地理位置信息...') {
+            document.querySelector('.loading-text').textContent = message;
+            loading.style.display = 'block';
+            // 禁用按钮和输入框
+            queryBtn.disabled = true;
+            ipInput.disabled = true;
+            // 添加加载状态样式
+            queryBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>&nbsp; 查询中...';
+          }
+          
+          function hideLoading() {
+            loading.style.display = 'none';
+            // 启用按钮和输入框
+            queryBtn.disabled = false;
+            ipInput.disabled = false;
+            // 恢复按钮文本
+            queryBtn.innerHTML = '<i class="fas fa-search"></i>&nbsp; 精准定位';
+          }
+          
+          function showError(message) {
+            errorText.textContent = message;
+            error.style.display = 'block';
             hideLoading();
             
-            // 1.5秒后隐藏成功动画并显示结果
-            setTimeout(() => {
-              successAnimation.style.display = 'none';
-              resolve();
-            }, 1500);
-          });
-        }
+            // 添加抖动效果
+            ipInput.classList.add('shake');
+            setTimeout(() => ipInput.classList.remove('shake'), 500);
+          }
+          
+          function hideError() {
+            error.style.display = 'none';
+          }
+          
+          function showResult() {
+            result.style.display = 'block';
+            
+            // On mobile, ensure we're on the details tab initially
+            if (window.innerWidth <= 479) {
+              tabButtons.forEach(btn => btn.classList.remove('active'));
+              tabContents.forEach(content => content.classList.remove('active'));
+              
+              const detailsTab = document.querySelector('[data-tab="details"]');
+              const detailsContent = document.getElementById('details-tab');
+              
+              if (detailsTab && detailsContent) {
+                detailsTab.classList.add('active');
+                detailsContent.classList.add('active');
+              }
+            }
+            
+            // 为每个结果项添加渐入动画
+            const items = document.querySelectorAll('.result-item');
+            items.forEach((item, index) => {
+              item.style.animation = \`fadeIn 0.5s ease \${index * 0.1}s both\`;
+            });
+          }
+          
+          function hideResult() {
+            result.style.display = 'none';
+          }
+          
+          function showSuccessAnimation() {
+            return new Promise(resolve => {
+              successAnimation.style.display = 'flex';
+              hideLoading();
+              
+              // 1.5秒后隐藏成功动画并显示结果
+              setTimeout(() => {
+                successAnimation.style.display = 'none';
+                resolve();
+              }, 1500);
+            });
+          }
         
         // WGS-84 转 GCJ-02（用于百度地图，处理坐标偏移）
         function wgs84ToGcj02(lng, lat) {
@@ -1351,55 +2054,77 @@
           });
         }
         
-        // 创建背景粒子效果
-        function createParticles() {
-          const count = 10;
-          const container = document.body;
-          
-          for (let i = 0; i < count; i++) {
-            const size = Math.random() * 150 + 50;
-            const particle = document.createElement('div');
-            particle.className = 'particle';
+          // 创建背景粒子效果
+          function createParticles() {
+            // Reduce particle count on mobile for performance
+            const count = window.innerWidth <= 768 ? 5 : 10;
+            const container = document.body;
             
-            // 随机位置
-            const x = Math.random() * 100;
-            const y = Math.random() * 100;
-            
-            // 随机大小
-            particle.style.width = \`\${size}px\`;
-            particle.style.height = \`\${size}px\`;
-            
-            // 位置和z-index
-            particle.style.left = \`\${x}%\`;
-            particle.style.top = \`\${y}%\`;
-            
-            // 随机动画延迟
-            particle.style.animationDelay = \`\${Math.random() * 5}s\`;
-            
-            // 透明度
-            particle.style.opacity = (Math.random() * 0.3).toFixed(2);
-            
-            container.appendChild(particle);
+            for (let i = 0; i < count; i++) {
+              const size = Math.random() * 150 + 50;
+              const particle = document.createElement('div');
+              particle.className = 'particle';
+              
+              // 随机位置
+              const x = Math.random() * 100;
+              const y = Math.random() * 100;
+              
+              // 随机大小
+              particle.style.width = \`\${size}px\`;
+              particle.style.height = \`\${size}px\`;
+              
+              // 位置和z-index
+              particle.style.left = \`\${x}%\`;
+              particle.style.top = \`\${y}%\`;
+              
+              // 随机动画延迟
+              particle.style.animationDelay = \`\${Math.random() * 5}s\`;
+              
+              // 透明度
+              particle.style.opacity = (Math.random() * 0.3).toFixed(2);
+              
+              container.appendChild(particle);
+            }
           }
-        }
-        
-        // 添加输入动画
-        ipInput.addEventListener('focus', () => {
-          ipInput.classList.add('input-active');
+          
+          // 添加输入动画
+          ipInput.addEventListener('focus', () => {
+            ipInput.classList.add('input-active');
+          });
+          
+          ipInput.addEventListener('blur', () => {
+            ipInput.classList.remove('input-active');
+          });
+          
+          // 添加自动检测暗黑模式
+          const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+          if (prefersDarkScheme.matches) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+          }
+          
+          // Handle window resize for responsive behavior
+          let resizeTimeout;
+          window.addEventListener('resize', () => {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(() => {
+              // Re-evaluate responsive behavior on resize
+              if (window.innerWidth > 479) {
+                // On desktop, show both tabs content
+                tabContents.forEach(content => content.classList.add('active'));
+                if (tabButtons.length > 0) {
+                  tabButtons.forEach(btn => btn.classList.remove('active'));
+                }
+              }
+            }, 250);
+          });
+          
+          // Add touch-friendly scrolling for mobile
+          if ('ontouchstart' in window) {
+            document.body.style.webkitOverflowScrolling = 'touch';
+          }
         });
-        
-        ipInput.addEventListener('blur', () => {
-          ipInput.classList.remove('input-active');
-        });
-        
-        // 添加自动检测暗黑模式
-        const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
-        if (prefersDarkScheme.matches) {
-          document.documentElement.setAttribute('data-theme', 'dark');
-        } else {
-          document.documentElement.setAttribute('data-theme', 'light');
-        }
-      });
     </script>
   </body>
   </html>
